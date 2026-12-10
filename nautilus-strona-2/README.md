@@ -62,6 +62,7 @@ zostaw puste, Output Directory: `.` (albo puste).
 
 - Prawa do utworu w hero i do zdjęć
 - Prawdziwe dane dealerów, telefon, adresy profili społecznościowych
+- Aktualizacja strony Nautilus
 - Docelowe adresy linków oznaczonych `#`
 - Aktualności: wpisy w `js/news.js` (tablica `NEWS`) są przykładowe — podmień tytuły,
   opisy, zdjęcia i adresy na prawdziwe, potem usuń notkę `.nw__note` pod galerią w `index.html`
