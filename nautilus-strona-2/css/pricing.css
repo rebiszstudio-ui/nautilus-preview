@@ -1,0 +1,167 @@
+/* ==========================================================
+   SEKCJA: Cennik — tła zmieniają się płynnie (krycie),
+   suwak w panelu pokazuje i zmienia aktywny slajd.
+   Projekt: links/section_cennik_1.pdf (+ podglądy cennik_2.jpg, cennik_3.jpg)
+   1440 × 700 px. Rozmiary fontów z PDF: 42 / 16 / 16 px.
+   Klasy mają prefiks cn- (cennik).
+   ========================================================== */
+
+.cn {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 700px;
+  overflow: hidden;
+  background: #0d0b0a;
+  color: #e9e1dc;
+  isolation: isolate;
+}
+
+/* ---------- Tła slajdów ---------- */
+.cn__slides { position: absolute; inset: 0; z-index: -1; }
+.cn-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(.4,0,.2,1);
+}
+.cn-slide.is-active { opacity: 1; }
+.cn-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 7s cubic-bezier(.2,.6,.3,1);
+}
+/* Delikatne „oddalanie” aktywnego tła */
+.cn-slide.is-active img { transform: scale(1); }
+
+/* Przyciemnienie z projektu (tło ma ok. 60% jasności zdjęcia) — tylko dla
+   zdjęć, które go nie mają; cennik-2 i cennik-3 są już przyciemnione. */
+.cn-slide--dim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.4);
+  pointer-events: none;
+}
+
+/* Zaślepka do czasu dodania zdjęcia */
+.cn-slide--empty {
+  background: radial-gradient(ellipse at 50% 40%, #3a3330 0%, #191513 60%, #0d0b0a 100%);
+}
+
+/* ---------- Panel z treścią (512 × 456 px, od 122 px) ---------- */
+.cn__panel {
+  width: 512px;
+  max-width: calc(100% - 32px);
+  margin-top: 122px;
+  padding: 61px 34px 62px;
+  background: rgb(30 27 24 / 0.45);
+  text-align: center;
+}
+
+.cn__title {
+  margin: 0;
+  font-family: var(--f-head);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -0.005em;
+  color: #e9e1dc;
+}
+
+.cn-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 352px;
+  max-width: 100%;
+  height: 47px;
+  margin: 28px auto 0;
+  border: 1px solid #90857b;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #92897f 0%, #625b52 50%, #3b342d 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 8px 22px rgb(0 0 0 / 0.3);
+  color: #ece6de;
+  font-family: var(--f-body);
+  font-size: 16px;
+  text-decoration: none;
+  transition: filter .3s ease, box-shadow .3s ease;
+}
+.cn-btn:hover { filter: brightness(1.1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 26px rgb(0 0 0 / 0.38); }
+
+.cn__text {
+  max-width: 452px;
+  margin: 31px auto 0;
+  font-family: var(--f-head);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #ece6de;
+}
+
+/* ---------- Suwak slajdów (tor 314 px, uchwyt 19 × 40 px) ---------- */
+.cn-slider {
+  --pos: 9%;                          /* położenie uchwytu; ustawia js/pricing.js */
+  position: relative;
+  width: 314px;
+  max-width: 100%;
+  height: 40px;
+  margin: 29px auto 0;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cn-slider__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2.5px;
+  margin-top: -1.25px;
+  border-radius: 2px;
+  background: #d6d0ca;
+  box-shadow: 0 0 6px rgb(255 240 220 / 0.18);
+}
+.cn-slider__thumb {
+  position: absolute;
+  top: 0;
+  left: var(--pos);
+  width: 19px;
+  height: 40px;
+  margin-left: -9.5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #c6b7a5 0%, #f2eae0 45%, #f6efe6 55%, #c9bbaa 100%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(0 0 0 / 0.15);
+  transition: left 1.1s cubic-bezier(.65,0,.25,1), transform .3s ease, box-shadow .3s ease;
+}
+.cn-slider:hover .cn-slider__thumb { box-shadow: 0 6px 16px rgb(0 0 0 / 0.5), 0 0 12px rgb(255 225 190 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -1px 0 rgb(0 0 0 / 0.15); }
+.cn-slider.is-dragging { cursor: grabbing; }
+.cn-slider.is-dragging .cn-slider__thumb { transition: transform .3s ease, box-shadow .3s ease; transform: scale(1.06); }
+.cn-slider:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 6px; border-radius: 4px; }
+
+/* Fokus z klawiatury */
+.cn a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+/* ==========================================================
+   Tablet i telefon
+   ========================================================== */
+@media (max-width: 767px) {
+  .cn { height: auto; min-height: 600px; padding: 64px 0; }
+  .cn__panel { margin-top: 0; padding: 44px 20px 44px; }
+  .cn__title { font-size: 34px; line-height: 40px; }
+  .cn-btn { margin-top: 22px; }
+  .cn__text { margin-top: 24px; font-size: 15px; }
+  .cn-slider { width: 260px; margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-slide { transition-duration: .4s; }
+  .cn-slide img, .cn-slide.is-active img { transition: none; transform: none; }
+  .cn-slider__thumb { transition: none; }
+}

@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nautilus Dystrybucja — muzyka w Twoim domu</title>
+<meta name="description" content="Nautilus Dystrybucja — dystrybutor marek premium audio w Polsce.">
+
+<!-- Google Fonts: Montserrat i Inter (jak w sekcji marek) oraz DM Sans 300.
+     DM Sans 400–500 jest lokalnie w assets/fonts (hero.css). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Inter:wght@400;500&family=DM+Sans:wght@300&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/hero/optimized/hero-01.webp" as="image" type="image/webp">
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/brands.css">
+<link rel="stylesheet" href="css/news.css">
+<link rel="stylesheet" href="css/featured.css">
+<link rel="stylesheet" href="css/dealers.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/pricing.css">
+<link rel="stylesheet" href="css/newsletter.css">
+<link rel="stylesheet" href="css/events.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/footer-equalizer.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/reveal.css">
+</head>
+<body>
+
+<!-- ============ NAGŁÓWEK ============ -->
+<header class="sh is-on-dark" data-sh>
+  <div class="sh-top">
+    <ul class="sh-info" aria-label="Data, godzina i pogoda">
+      <li class="sh-info__item"><span class="sh-info__date-long"></span><span class="sh-info__date-short" aria-hidden="true"></span></li>
+      <li class="sh-info__item"><time class="sh-info__time"></time></li>
+      <li class="sh-info__item sh-info__item--weather" hidden>Kraków&nbsp;<span class="sh-info__temp"></span></li>
+    </ul>
+    <nav class="sh-utils" aria-label="Linki pomocnicze">
+      <a class="sh-utils__link" href="#">Kontakt</a>
+      <a class="sh-utils__link" href="#">Do pobrania</a>
+      <a class="sh-panel" href="#">Panel dealera</a>
+    </nav>
+  </div>
+
+  <div class="sh-nav">
+    <a class="sh-logo" href="#main" aria-label="Nautilus — strona główna">
+    <svg viewBox="56 58 1072 308" role="img" aria-labelledby="sh-logo-title" fill="#1a1a1a">
+      <title id="sh-logo-title">Nautilus — muzyka w Twoim domu</title>
+      <path d="M106.36,123.8c-4.08-6.81-5.91-12.26-11.47-19.18-.7,10.32.48,18.91.54,28.94l.71,112.14c.03,5.32.61,10.92,2.82,15.46,2.53,5.2,8.55,6.55,14.01,8.16.85,1.71.98,4.98.72,7.78h-55.06c-.22-2.37-.19-5.62.18-7.6,5.1-1.73,10.49-2.64,13.52-6.98,2.83-4.06,3.73-9.96,3.73-15.45l.03-145.37c0-5.63-.77-11.46-3.39-15.88-2.84-4.78-8.64-5.77-13.78-7.58-.62-1.89-.63-5.38-.1-7.69l47.24.17,75.21,124.84,18.1,31.91-1.58-124.8c-.08-5.97-.19-12.14-2.92-17.02-2.55-4.56-8.36-5.69-13.17-7.29-1.05-1.62-1-5.14-.46-7.77h53.59c1.14,1.69,1.27,6.25-.22,7.72-13.16,3.03-16.75,8.98-16.75,23.39l-.04,176.16-19.11.05L106.36,123.8h0Z"/>
+      <path fill="#f7941d" d="M965.91,118.62c12.27-.22,23.82,4.31,32.01,12.91,10.37,10.9,12,26.66,3.49,39.33,9,32.06-.79,65.74-25.77,87.89-34.89,30.94-88.17,29.07-120.8-4.31-22.27-22.79-30.04-55.33-20.51-85.89-6.75-12.37-4.78-26.33,4.52-36.53,8.22-9.02,19.92-13.46,32.43-13.52v69.41c-6.23.59-12.41-1.1-19-3.38-6.19,39.73,24.66,74.94,64.86,75.19,40.21.25,71.53-34.96,65.64-74.32-6.28,1.78-10.99,2.68-16.85,2.78l-.03-69.57h.01Z"/>
+      <path d="M528.48,262.39c3.49,4.78,9.03,5.19,14.35,6.68.46,2.08.51,5.15.3,8.11l-43.79,1.61c.21-9.63.88-17.19-.03-26.29-18.49,17.68-33.84,30.97-59.41,26.06-22.5-4.32-29.55-24.61-29.62-45.31l-.25-73.81c-.04-12.46-5.14-16.71-16.55-19.44l-.29-7.52,43.33-.07.07,85.8c0,8.31.96,16.34,2.45,24.1,2.35,12.29,12.26,19.35,24.57,19.09,9.25-.2,16.55-4.85,23.33-10.62,8-6.8,11.83-14.98,11.78-25.61l-.33-66.54c-.05-10.07-5.85-17.25-16.08-18.11-.84-2.24-.97-5.1-.57-8.12l43.1.11.08,115.57c0,4.78.8,10.54,3.55,14.3h.01Z"/>
+      <path d="M272.75,277.53c-14.42-4.1-23.14-15.65-24.46-29.72-4.12-44.13,55.54-50.48,87.53-52.2.49-14.68,1.27-40.44-13.26-48.21-9.62-5.15-22.19-5.32-31.79-.19-8.1,4.33-11.89,12.21-14.59,21.05l-20.03.18-.08-19.77c23.32-12.53,51.48-22.58,77.97-17.41,22.1,4.31,27.95,23.3,28,43.37l.18,73.54c.03,13.6,4.77,18.52,17.11,21.39l.23,7.58-41.62-.05.22-22.92c-8.34,6.51-13.63,12.16-21.47,16.93-13.09,7.96-28.69,10.78-43.94,6.44h0ZM292.6,261.97c19.63,2.99,39.57-8.82,42.89-28.85,1.34-8.09.21-16.44.37-24.9-23.44.1-65.32,3.71-61.19,35.87,1.26,9.79,7.44,16.27,17.93,17.87h0Z"/>
+      <path d="M1126.48,240.82c-3.45,49.33-70.85,40.79-104.04,31.91v-31.66l15.16.19c2.86,9.29,6.87,17.68,15.45,22.12,10.53,5.45,23.5,5.27,34.49,1.36,8.71-3.1,12.92-10.91,13.24-19.64.33-9.04-3.32-16.75-11.29-21.57-25.4-15.37-65.59-20.95-63.8-55.31,1.33-25.47,24.43-36.26,47.14-37.93,17.73-1.31,35.02.76,52.07,4.61l-.15,30.8-14.64-.19c-3.25-7.95-6.84-15.6-14.63-19.67-10.29-5.38-23.74-5.33-33.94-.19-7.12,3.58-10.15,10.36-10.29,17.27-.15,7.46,3.14,14.22,9.81,18.65,25.58,16.99,68.11,20.62,65.41,59.26h.01Z"/>
+      <path d="M643.77,251.55l7.07,8.08c-15.06,14.94-31.66,23.78-53.45,18.34-19.63-4.9-25.72-24.49-25.73-42.78l-.08-87.3-22.58-.27.41-7.78c24.66-3.18,23.52-25.38,26.77-44.7l21.61.15.17,37.12,48.96.06-.05,15.23-49.03.13.06,75.37c0,7.23,1.03,14.06,2.09,21.04,2.26,6.36,5.67,12.72,12.23,15.14,11.21,4.15,22.28.89,31.54-7.84h.01Z"/>
+      <path d="M763.98,269.59c5.67-1.87,11.22-2.83,13.85-7.94,2.44-4.73,3.12-10.78,3.12-16.6l.03-143.76c0-9.85.3-26.16-10.24-28.95l-9.25-2.44.13-7.8,45.47-1.56.08,186.53c0,14.19,3.91,19.46,16.78,22.49l.23,7.57h-60.17l-.04-7.53h0Z"/>
+      <path d="M675.64,269.72c4.39-1.81,9.25-2.75,11.94-6.38,2.97-4,4.23-9.91,4.23-15.22l.02-87.66c0-4.8-.97-10.22-3.77-13.77-3.2-4.05-9.01-4.72-13.87-6.12-1.11-1.88-1.04-6.21-.02-8.22l43.98-1.39.09,116.18c.01,13.35,3.28,19.28,16.2,22.24.68,1.73.75,4.93.49,7.72h-59.25l-.05-7.38h.01Z"/>
+      <path d="M693.27,67.41c11.57-2.59,21.89,4.78,24.31,15.16,2.56,11-4.43,21.79-15.23,24.27-10.73,2.46-21.41-3.94-24.24-14.47s3.31-22.3,15.16-24.96Z"/>
+      <rect fill="#f7941d" x="62.79" y="315.65" width="160.31" height="35.62"/>
+      <text font-family="Inter, sans-serif" font-size="69.41" textLength="872" lengthAdjust="spacingAndGlyphs" transform="translate(254.16 363.9)"><tspan x="0" y="0">MUZYKA W TWOIM DOMU</tspan></text>
+    </svg>
+    </a>
+
+    <nav class="sh-menu-wrap" aria-label="Menu główne">
+      <ul class="sh-menu">
+        <li><a class="sh-menu__link" href="#brands">Marki</a></li>
+        <li><a class="sh-menu__link" href="#aktualnosci">Aktualności</a></li>
+        <li><a class="sh-menu__link" href="#dealerzy">Dealerzy</a></li>
+        <li><a class="sh-menu__link" href="#realizacje">Inspiracje</a></li>
+        <li><a class="sh-menu__link" href="#wydarzenia">Wydarzenia</a></li>
+        <li><a class="sh-menu__link" href="#cennik">Cennik</a></li>
+        <li><a class="sh-menu__link" href="#">O nas</a></li>
+      </ul>
+    </nav>
+
+    <a class="sh-cta" href="#dealerzy">Znajdź dealera</a>
+
+    <button class="sh-burger" type="button" aria-expanded="false" aria-controls="sh-drawer" aria-label="Otwórz menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Menu na tablecie i telefonie -->
+  <div class="sh-drawer" id="sh-drawer">
+    <nav aria-label="Menu główne (mobilne)">
+      <ul class="sh-drawer__menu">
+        <li><a href="#brands">Marki</a></li>
+        <li><a href="#aktualnosci">Aktualności</a></li>
+        <li><a href="#dealerzy">Dealerzy</a></li>
+        <li><a href="#realizacje">Inspiracje</a></li>
+        <li><a href="#wydarzenia">Wydarzenia</a></li>
+        <li><a href="#cennik">Cennik</a></li>
+        <li><a href="#">O nas</a></li>
+      </ul>
+    </nav>
+    <a class="sh-cta" href="#dealerzy">Znajdź dealera</a>
+    <div class="sh-drawer__utils">
+      <a href="#">Kontakt</a>
+      <a href="#">Do pobrania</a>
+      <a href="#">Panel dealera</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. HERO ============ -->
+<section class="nh" aria-labelledby="nh-title" data-nh-hero>
+  <h1 class="nh-sr-only" id="nh-title">Nautilus Dystrybucja — marki premium audio</h1>
+
+  <span class="nh-ambient"></span>
+
+  <div class="nh-spots" aria-hidden="true">
+    <span class="nh-beam nh-beam--l1"></span>
+    <span class="nh-beam nh-beam--l2"></span>
+    <span class="nh-beam nh-beam--r1"></span>
+    <span class="nh-beam nh-beam--r2"></span>
+  </div>
+
+  <div class="nh-stage">
+    <span class="nh-floor"></span>
+    <div class="nh-tilt">
+      <div class="nh-prism"></div>
+    </div>
+  </div>
+
+  <div class="nh-control">
+    <p class="nh-caption" aria-hidden="true">
+      <strong class="nh-caption__brand"></strong>
+      <span class="nh-caption__model"></span>
+    </p>
+
+    <div class="nh-group nh-group--scene">
+      <svg class="nh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 3.5 8.8 12 13l8.5-4.2z"/><path d="m3.5 12.6 8.5 4.2 8.5-4.2"/><path d="m3.5 16.4 8.5 4.2 8.5-4.2"/></svg>
+      <span class="nh-group__label">Scena</span>
+      <div class="nh-dial" role="slider" tabindex="0" aria-label="Pokrętło sceny: zmiana zdjęcia" aria-orientation="horizontal"></div>
+      <span class="nh-counter" aria-hidden="true"><b class="nh-counter__now">01</b> / <span class="nh-counter__all">06</span></span>
+    </div>
+
+    <span class="nh-sep" aria-hidden="true"></span>
+
+    <div class="nh-group nh-group--audio">
+      <button class="nh-play" type="button" aria-pressed="false" aria-label="Włącz muzykę">
+        <svg class="nh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 9.4h3.4L11.6 6v12l-4.4-3.4H3.8z"/><path class="nh-play__wave" d="M15 9.3a3.8 3.8 0 0 1 0 5.4"/><path class="nh-play__wave" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+      </button>
+      <span class="nh-group__label">Dźwięk</span>
+      <div class="nh-slider nh-slider--audio" role="slider" tabindex="0" aria-label="Głośność muzyki. Enter lub spacja włącza i wstrzymuje odtwarzanie." aria-orientation="horizontal"></div>
+    </div>
+
+    <span class="nh-sep" aria-hidden="true"></span>
+
+    <div class="nh-group nh-group--light">
+      <svg class="nh-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>
+      <span class="nh-group__label">Światło</span>
+      <div class="nh-slider nh-slider--light" role="slider" tabindex="0" aria-label="Natężenie światła sceny" aria-orientation="horizontal"></div>
+    </div>
+  </div>
+</section>
+
+<div class="sx-glow" aria-hidden="true"></div>
+
+<!-- ============ 2. MARKI ============ -->
+<section class="brands" id="brands" aria-labelledby="brands-title">
+  <div class="brands__head">
+    <h2 id="brands-title" class="brands__title">
+      <span class="brands__title-light">Poznaj marki, które</span>
+      <span class="brands__title-bold">reprezentujemy w Polsce.</span>
+    </h2>
+    <a class="brands__cta" href="#">Wszystkie marki</a>
+  </div>
+
+  <div class="finder" id="finder">
+    <label for="brand-search" class="sr-only">Znajdź markę</label>
+    <svg class="finder__icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8f8981" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
+    <input id="brand-search" class="finder__input" type="search" autocomplete="off" placeholder="Znajdź markę">
+    <button type="button" class="finder__chev" id="finder-chev" aria-label="Pokaż listę marek" aria-haspopup="true" aria-expanded="false" aria-controls="brand-list">
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#b9b1a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul id="brand-list" class="finder__list" aria-label="Lista marek"></ul>
+  </div>
+
+  <div class="brands__grid" id="brands-grid"></div>
+  <p class="brands__empty" id="brands-empty" hidden></p>
+
+  <div class="bw" aria-hidden="true"><img src="assets/footer/footer-wave.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
+  <div class="spot" id="spot" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 3. AKTUALNOŚCI ============ -->
+<section class="nw" id="aktualnosci" aria-labelledby="nw-title">
+  <div class="nw__head">
+    <h2 class="nw__title" id="nw-title">
+      <span class="nw__title-light">Aktualności, testy, recenzje,</span>
+      <span class="nw__title-bold">nagrody i&nbsp;wydarzenia.</span>
+    </h2>
+    <a class="nw-btn" href="#">Wszystkie aktualności</a>
+  </div>
+
+  <div class="nw__bar">
+    <ul class="nw__filters" aria-label="Działy aktualności">
+      <li><button class="nw-chip" type="button" data-col="nowosci" aria-pressed="true">Nowości</button></li>
+      <li><button class="nw-chip" type="button" data-col="testy" aria-pressed="false">Testy / Recenzje</button></li>
+      <li><button class="nw-chip" type="button" data-col="nagrody" aria-pressed="false">Nagrody</button></li>
+      <li><button class="nw-chip" type="button" data-col="informacje" aria-pressed="false">Informacje</button></li>
+    </ul>
+    <div class="nw-toggle" role="group" aria-label="Widok aktualności">
+      <button type="button" data-v="gallery" aria-pressed="true">Galeria</button>
+      <button type="button" data-v="list" aria-pressed="false">Lista</button>
+    </div>
+  </div>
+
+  <!-- Galeria 3D: wpisy i działy w js/news.js (tablice SECTIONS i NEWS) -->
+  <div class="nw-gallery">
+    <div class="nw-stage" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Galeria aktualności. Strzałki przechodzą między wpisami, Enter otwiera wpis. Pełna lista w widoku Lista.">
+      <canvas class="nw-gl" aria-hidden="true"></canvas>
+      <div class="nw-loader" aria-hidden="true"><span class="nw-mono">Otwieramy galerię…</span></div>
+
+      <div class="nw-ui nw-now" aria-hidden="true"><span class="nw-mono">Właśnie mijasz</span><strong class="nw-now__title">Nowości</strong></div>
+      <div class="nw-ui nw-count nw-mono" aria-hidden="true"><b class="nw-count__now">01</b> / <span class="nw-count__all">00</span></div>
+      <div class="nw-ui nw-nav">
+        <div class="nw-nav__btns">
+          <button class="nw-prev" type="button" aria-label="Poprzedni wpis">←</button>
+          <button class="nw-next" type="button" aria-label="Następny wpis">→</button>
+        </div>
+        <p class="nw-mono nw-nav__hint" aria-hidden="true">Przeciągnij, by iść dalej<br>Kliknij obraz, by przeczytać</p>
+      </div>
+      <div class="nw-pill nw-mono" aria-hidden="true">Zobacz bliżej <i>→</i></div>
+
+      <div class="nw-list" aria-label="Lista aktualności"></div>
+    </div>
+
+    <div class="nw-modal" role="dialog" aria-modal="true" aria-labelledby="nw-m-title">
+      <div class="nw-modal__media"></div>
+      <div class="nw-modal__info">
+        <span class="nw-modal__tag nw-mono"></span>
+        <h3 class="nw-modal__title" id="nw-m-title"></h3>
+        <div class="nw-modal__meta nw-mono"></div>
+        <p class="nw-modal__lead"></p>
+        <p class="nw-modal__text"></p>
+        <div class="nw-modal__actions">
+          <a class="nw-mbtn nw-mbtn--fill nw-mbtn--more" href="#">Czytaj więcej</a>
+          <a class="nw-mbtn" href="#dealerzy">Gdzie posłuchać</a>
+        </div>
+        <div class="nw-modal__foot">
+          <button class="nw-mprev nw-mono" type="button">← Poprzedni</button>
+          <span class="nw-mcount nw-mono"></span>
+          <button class="nw-mnext nw-mono" type="button">Następny →</button>
+        </div>
+      </div>
+      <button class="nw-modal__close nw-mono" type="button">Zamknij ✕</button>
+    </div>
+  </div>
+  <p class="nw__note">Wpisy przykładowe — tytuły, opisy i zdjęcia podmień w tablicy NEWS w pliku js/news.js.</p>
+</section>
+
+<!-- ============ 4. POLECAMY (slajdy przełączane pokrętłem) ============
+     Kolejny slajd: skopiuj blok <article class="pc-slide">…</article>.
+     Pokrętło samo dopasuje liczbę pozycji. -->
+<section class="pc" id="polecamy" aria-roledescription="karuzela" aria-label="Polecamy">
+  <div class="pc__slides">
+
+    <article class="pc-slide is-active" data-title="Audia Flight" aria-roledescription="slajd" aria-labelledby="pc-title-1">
+      <div class="pc__media">
+        <img src="assets/polecamy/audia-flight.jpg" alt="Wzmacniacz Audia Flight Strumento n°8 na czarnym, skrzącym się piasku, nad nim kruk w locie" width="1800" height="1753" loading="lazy" decoding="async">
+      </div>
+      <div class="pc__body">
+        <span class="pc__tag">Polecamy</span>
+        <h2 class="pc__title" id="pc-title-1">
+          <span class="pc__title-light">Poznaj</span>
+          <span class="pc__title-bold">Audia Flight</span>
+        </h2>
+        <p class="pc__text">Włoska precyzja, inżynierska doskonałość i&nbsp;pasja do muzyki. Audia Flight od 1996 roku tworzy zaawansowane komponenty audio, łącząc autorskie rozwiązania technologiczne z&nbsp;rzemieślniczą jakością wykonania. To brzmienie, które pozwala odkrywać muzykę na nowo – z&nbsp;pełnią detali, dynamiki i&nbsp;emocji.</p>
+        <div class="pc__actions">
+          <a class="pc-btn pc-btn--fill" href="#">Poznaj markę</a>
+          <a class="pc-btn" href="#dealerzy">Gdzie posłuchać</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pc-slide" data-title="Nazwa produktu" aria-roledescription="slajd" aria-labelledby="pc-title-2">
+      <div class="pc__media pc__media--cover">
+        <img src="assets/polecamy/gramofon.jpg" alt="Czarny gramofon z płytą winylową na drewnianej komodzie, obok stos płyt" width="664" height="600" loading="lazy" decoding="async">
+      </div>
+      <div class="pc__body">
+        <span class="pc__tag">Polecamy</span>
+        <h2 class="pc__title" id="pc-title-2">
+          <span class="pc__title-light">Poznaj</span>
+          <span class="pc__title-bold">Nazwa produktu</span>
+        </h2>
+        <p class="pc__text">Włoska precyzja, inżynierska doskonałość i&nbsp;pasja do muzyki. Audia Flight od 1996 roku tworzy zaawansowane komponenty audio, łącząc autorskie rozwiązania technologiczne z&nbsp;rzemieślniczą jakością wykonania. To brzmienie, które pozwala odkrywać muzykę na nowo – z&nbsp;pełnią detali, dynamiki i&nbsp;emocji.</p>
+        <div class="pc__actions">
+          <a class="pc-btn pc-btn--fill" href="#">Poznaj markę</a>
+          <a class="pc-btn" href="#dealerzy">Gdzie posłuchać</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pc-slide" data-title="Nazwa produktu" aria-roledescription="slajd" aria-labelledby="pc-title-3">
+      <div class="pc__media pc__media--cover">
+        <img src="assets/polecamy/kolumny-tubowe.jpg" alt="Białe kolumny tubowe na tle szarozielonych skał, w minimalistycznym wnętrzu" width="664" height="600" loading="lazy" decoding="async">
+      </div>
+      <div class="pc__body">
+        <span class="pc__tag">Polecamy</span>
+        <h2 class="pc__title" id="pc-title-3">
+          <span class="pc__title-light">Poznaj</span>
+          <span class="pc__title-bold">Nazwa produktu</span>
+        </h2>
+        <p class="pc__text">Włoska precyzja, inżynierska doskonałość i&nbsp;pasja do muzyki. Audia Flight od 1996 roku tworzy zaawansowane komponenty audio, łącząc autorskie rozwiązania technologiczne z&nbsp;rzemieślniczą jakością wykonania. To brzmienie, które pozwala odkrywać muzykę na nowo – z&nbsp;pełnią detali, dynamiki i&nbsp;emocji.</p>
+        <div class="pc__actions">
+          <a class="pc-btn pc-btn--fill" href="#">Poznaj markę</a>
+          <a class="pc-btn" href="#dealerzy">Gdzie posłuchać</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="pc-knob" role="slider" tabindex="0" aria-label="Pokrętło slajdów Polecamy. Obróć, kliknij lub użyj strzałek." aria-orientation="horizontal">
+    <svg class="pc-knob__scale" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <span class="pc-knob__pointer"><i></i></span>
+  </div>
+</section>
+
+<!-- ============ 5. ZNAJDŹ DEALERA ============
+     Marki i salony: js/dealers-data.js -->
+<section class="dl" id="dealerzy" aria-labelledby="dl-title">
+  <!-- Ekran powitalny: po kliknięciu „Znajdź dealera” (js/dealers.js) zjeżdża i odsłania mapę -->
+  <div class="dl-intro">
+    <div class="dl-intro__panel">
+      <h2 class="dl__title dl-intro__title" id="dl-intro-title">
+        <span class="dl__title-light">Skontaktuj się z&nbsp;nami</span>
+        <span class="dl__title-bold">pomożemy Ci wybrać sprzęt</span>
+      </h2>
+      <p class="dl__lead">Wybierz markę, której chcesz posłuchać. Pokażemy salony, które mają ją w&nbsp;ofercie - kontakt prowadzimy w&nbsp;ramach serwisu.</p>
+      <button class="dl-intro__btn" type="button" aria-controls="dl-finder">Znajdź dealera</button>
+    </div>
+    <div class="dl-intro__media">
+      <img src="assets/realizacje/loft.jpg" alt="Mężczyzna na kanapie w salonie przed telewizorem, obok kolumny podłogowe i centralna" width="1000" height="750" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="dl__panel" id="dl-finder">
+    <h2 class="dl__title" id="dl-title" tabindex="-1">
+      <span class="dl__title-light">Znajdź najbliższego</span>
+      <span class="dl__title-bold">autoryzowanego dealera.</span>
+    </h2>
+    <p class="dl__lead">Wybierz markę, której chcesz posłuchać. Pokażemy salony, które mają ją w&nbsp;ofercie - kontakt prowadzimy w&nbsp;ramach serwisu.</p>
+
+    <div class="dl-search">
+      <label for="dl-input" class="sr-only">Znajdź dealera — wpisz markę lub miasto</label>
+      <svg class="dl-search__icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#686460" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
+      <input id="dl-input" class="dl-search__input" type="search" autocomplete="off" placeholder="Znajdź dealera">
+      <button type="button" class="dl-search__chev" aria-label="Pokaż listę marek" aria-haspopup="true" aria-expanded="false" aria-controls="dl-list">
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#686460" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <ul id="dl-list" class="dl-search__list" aria-label="Wyniki wyszukiwania"></ul>
+    </div>
+
+    <ul class="dl__brands" aria-label="Wybierz markę"></ul>
+    <p class="dl__live sr-only" aria-live="polite"></p>
+  </div>
+
+  <div class="dl__map">
+    <div class="dl__logo" aria-live="polite"></div>
+    <svg class="dl__svg" viewBox="0 0 674 504" role="img" aria-labelledby="dl-map-title">
+      <title id="dl-map-title">Mapa Polski z salonami wybranej marki</title>
+      <path class="dl__outline" d="M 88.0,83.0 L 87.0,87.0 L 91.0,91.0 L 97.0,89.0 L 101.0,92.0 L 101.0,94.0 L 97.0,99.0 L 90.0,98.0 L 87.0,102.0 L 87.0,106.0 L 86.0,107.0 L 88.0,108.0 L 87.0,111.0 L 90.0,113.0 L 91.0,124.0 L 92.0,125.0 L 92.0,133.0 L 89.0,138.0 L 89.0,142.0 L 86.0,144.0 L 86.0,147.0 L 78.0,152.0 L 77.0,154.0 L 78.0,156.0 L 77.0,163.0 L 80.0,167.0 L 83.0,168.0 L 87.0,172.0 L 86.0,175.0 L 91.0,178.0 L 96.0,184.0 L 96.0,191.0 L 93.0,192.0 L 93.0,195.0 L 92.0,196.0 L 92.0,206.0 L 96.0,210.0 L 97.0,213.0 L 97.0,217.0 L 96.0,219.0 L 97.0,222.0 L 99.0,224.0 L 99.0,229.0 L 97.0,232.0 L 97.0,236.0 L 93.0,239.0 L 93.0,242.0 L 91.0,245.0 L 91.0,247.0 L 93.0,249.0 L 93.0,253.0 L 96.0,256.0 L 96.0,262.0 L 93.0,263.0 L 96.0,270.0 L 100.0,271.0 L 102.0,274.0 L 105.0,276.0 L 104.0,283.0 L 107.0,289.0 L 105.0,295.0 L 102.0,297.0 L 102.0,300.0 L 103.0,301.0 L 102.0,307.0 L 99.0,308.0 L 100.0,311.0 L 98.0,314.0 L 95.0,316.0 L 95.0,319.0 L 96.0,320.0 L 98.0,320.0 L 101.0,323.0 L 104.0,321.0 L 104.0,318.0 L 106.0,317.0 L 106.0,313.0 L 107.0,312.0 L 115.0,313.0 L 116.0,314.0 L 116.0,320.0 L 119.0,323.0 L 119.0,327.0 L 121.0,328.0 L 122.0,327.0 L 126.0,327.0 L 129.0,328.0 L 133.0,332.0 L 138.0,332.0 L 139.0,333.0 L 139.0,337.0 L 147.0,338.0 L 149.0,343.0 L 151.0,343.0 L 152.0,341.0 L 158.0,341.0 L 160.0,339.0 L 164.0,340.0 L 167.0,343.0 L 166.0,349.0 L 163.0,350.0 L 160.0,354.0 L 158.0,354.0 L 157.0,357.0 L 160.0,358.0 L 161.0,361.0 L 163.0,362.0 L 164.0,364.0 L 166.0,364.0 L 168.0,369.0 L 173.0,373.0 L 173.0,377.0 L 174.0,378.0 L 173.0,381.0 L 175.0,381.0 L 179.0,384.0 L 184.0,382.0 L 188.0,375.0 L 190.0,374.0 L 194.0,375.0 L 195.0,374.0 L 195.0,370.0 L 192.0,367.0 L 191.0,364.0 L 191.0,361.0 L 193.0,359.0 L 195.0,359.0 L 201.0,363.0 L 203.0,363.0 L 204.0,366.0 L 206.0,367.0 L 208.0,370.0 L 210.0,370.0 L 211.0,372.0 L 214.0,372.0 L 215.0,373.0 L 217.0,372.0 L 222.0,372.0 L 223.0,373.0 L 226.0,371.0 L 228.0,371.0 L 229.0,372.0 L 230.0,378.0 L 227.0,380.0 L 224.0,380.0 L 223.0,381.0 L 223.0,384.0 L 226.0,387.0 L 229.0,388.0 L 231.0,395.0 L 233.0,397.0 L 237.0,397.0 L 238.0,395.0 L 245.0,394.0 L 247.0,396.0 L 250.0,396.0 L 253.0,398.0 L 254.0,401.0 L 256.0,402.0 L 261.0,401.0 L 263.0,403.0 L 265.0,403.0 L 267.0,406.0 L 268.0,416.0 L 271.0,418.0 L 272.0,420.0 L 276.0,420.0 L 279.0,422.0 L 279.0,426.0 L 278.0,427.0 L 280.0,428.0 L 281.0,433.0 L 283.0,435.0 L 288.0,437.0 L 288.0,441.0 L 290.0,444.0 L 290.0,449.0 L 292.0,450.0 L 294.0,450.0 L 296.0,448.0 L 303.0,448.0 L 305.0,446.0 L 305.0,444.0 L 309.0,438.0 L 313.0,438.0 L 315.0,436.0 L 317.0,436.0 L 318.0,433.0 L 320.0,433.0 L 322.0,435.0 L 322.0,439.0 L 321.0,440.0 L 327.0,445.0 L 327.0,447.0 L 334.0,450.0 L 335.0,458.0 L 333.0,460.0 L 333.0,463.0 L 336.0,465.0 L 342.0,463.0 L 343.0,465.0 L 345.0,465.0 L 348.0,467.0 L 350.0,465.0 L 351.0,457.0 L 354.0,454.0 L 358.0,452.0 L 361.0,452.0 L 363.0,448.0 L 370.0,447.0 L 374.0,449.0 L 376.0,448.0 L 377.0,446.0 L 381.0,446.0 L 386.0,452.0 L 389.0,452.0 L 392.0,455.0 L 395.0,456.0 L 397.0,455.0 L 398.0,452.0 L 400.0,450.0 L 402.0,450.0 L 402.0,447.0 L 403.0,446.0 L 406.0,446.0 L 407.0,447.0 L 409.0,446.0 L 410.0,444.0 L 415.0,444.0 L 419.0,446.0 L 423.0,446.0 L 426.0,444.0 L 428.0,444.0 L 434.0,447.0 L 440.0,447.0 L 443.0,451.0 L 448.0,450.0 L 454.0,455.0 L 455.0,458.0 L 454.0,461.0 L 456.0,465.0 L 460.0,465.0 L 468.0,470.0 L 471.0,470.0 L 473.0,472.0 L 476.0,472.0 L 481.0,475.0 L 488.0,475.0 L 489.0,477.0 L 497.0,478.0 L 501.0,482.0 L 504.0,481.0 L 504.0,478.0 L 503.0,477.0 L 503.0,474.0 L 504.0,473.0 L 503.0,471.0 L 500.0,469.0 L 500.0,467.0 L 498.0,467.0 L 496.0,465.0 L 496.0,462.0 L 494.0,461.0 L 494.0,458.0 L 496.0,454.0 L 496.0,448.0 L 495.0,447.0 L 495.0,442.0 L 494.0,441.0 L 494.0,436.0 L 493.0,435.0 L 493.0,428.0 L 497.0,425.0 L 497.0,423.0 L 499.0,422.0 L 500.0,417.0 L 503.0,416.0 L 503.0,413.0 L 504.0,412.0 L 506.0,412.0 L 506.0,409.0 L 513.0,400.0 L 515.0,400.0 L 515.0,396.0 L 519.0,391.0 L 521.0,391.0 L 521.0,388.0 L 524.0,387.0 L 524.0,384.0 L 543.0,362.0 L 543.0,357.0 L 546.0,355.0 L 546.0,353.0 L 547.0,352.0 L 557.0,352.0 L 559.0,351.0 L 561.0,348.0 L 562.0,342.0 L 563.0,341.0 L 562.0,327.0 L 561.0,327.0 L 560.0,324.0 L 557.0,322.0 L 557.0,319.0 L 562.0,317.0 L 563.0,315.0 L 559.0,312.0 L 554.0,305.0 L 555.0,302.0 L 552.0,301.0 L 552.0,297.0 L 550.0,296.0 L 550.0,294.0 L 548.0,292.0 L 546.0,292.0 L 543.0,289.0 L 543.0,285.0 L 538.0,281.0 L 538.0,278.0 L 539.0,277.0 L 539.0,268.0 L 536.0,264.0 L 536.0,262.0 L 533.0,261.0 L 532.0,247.0 L 536.0,242.0 L 536.0,238.0 L 533.0,237.0 L 533.0,232.0 L 537.0,228.0 L 537.0,226.0 L 533.0,219.0 L 533.0,217.0 L 531.0,215.0 L 528.0,215.0 L 527.0,212.0 L 524.0,210.0 L 522.0,210.0 L 519.0,208.0 L 515.0,208.0 L 514.0,207.0 L 515.0,200.0 L 518.0,198.0 L 517.0,195.0 L 519.0,192.0 L 521.0,192.0 L 521.0,188.0 L 526.0,183.0 L 540.0,176.0 L 541.0,174.0 L 541.0,161.0 L 542.0,158.0 L 539.0,151.0 L 539.0,148.0 L 541.0,144.0 L 541.0,140.0 L 537.0,134.0 L 536.0,127.0 L 533.0,126.0 L 531.0,122.0 L 531.0,118.0 L 530.0,118.0 L 526.0,113.0 L 527.0,110.0 L 525.0,109.0 L 524.0,103.0 L 521.0,101.0 L 520.0,98.0 L 521.0,93.0 L 518.0,91.0 L 517.0,80.0 L 515.0,77.0 L 515.0,74.0 L 513.0,73.0 L 513.0,65.0 L 511.0,62.0 L 511.0,57.0 L 509.0,55.0 L 504.0,52.0 L 502.0,52.0 L 498.0,48.0 L 494.0,48.0 L 493.0,47.0 L 493.0,44.0 L 491.0,42.0 L 488.0,42.0 L 485.0,40.0 L 481.0,42.0 L 478.0,46.0 L 475.0,47.0 L 460.0,48.0 L 459.0,49.0 L 450.0,49.0 L 449.0,50.0 L 438.0,50.0 L 437.0,51.0 L 419.0,51.0 L 418.0,52.0 L 410.0,52.0 L 409.0,51.0 L 396.0,51.0 L 395.0,50.0 L 389.0,50.0 L 388.0,49.0 L 378.0,49.0 L 377.0,48.0 L 363.0,47.0 L 362.0,46.0 L 357.0,46.0 L 356.0,45.0 L 352.0,45.0 L 347.0,43.0 L 343.0,43.0 L 331.0,39.0 L 325.0,45.0 L 314.0,50.0 L 310.0,50.0 L 309.0,51.0 L 295.0,51.0 L 294.0,50.0 L 287.0,49.0 L 283.0,47.0 L 282.0,44.0 L 279.0,43.0 L 279.0,35.0 L 277.0,31.0 L 277.0,28.0 L 275.0,27.0 L 275.0,24.0 L 278.0,23.0 L 281.0,25.0 L 282.0,28.0 L 284.0,28.0 L 286.0,31.0 L 291.0,35.0 L 292.0,34.0 L 292.0,31.0 L 290.0,31.0 L 286.0,27.0 L 286.0,24.0 L 283.0,24.0 L 274.0,16.0 L 271.0,15.0 L 262.0,15.0 L 261.0,16.0 L 255.0,16.0 L 250.0,18.0 L 233.0,20.0 L 227.0,22.0 L 218.0,27.0 L 207.0,36.0 L 204.0,37.0 L 195.0,37.0 L 191.0,39.0 L 188.0,39.0 L 183.0,43.0 L 182.0,47.0 L 179.0,48.0 L 179.0,52.0 L 175.0,56.0 L 171.0,58.0 L 161.0,59.0 L 160.0,60.0 L 152.0,61.0 L 149.0,63.0 L 135.0,65.0 L 125.0,70.0 L 116.0,71.0 L 102.0,78.0 L 100.0,78.0 L 95.0,81.0 L 91.0,81.0 Z"/>
+      <g class="dl__pins"></g>
+    </svg>
+    <p class="dl__empty" hidden>Lista salonów tej marki — wkrótce.</p>
+    <div class="dl-tip" role="tooltip"></div>
+  </div>
+</section>
+
+<!-- ============ 6. REALIZACJE ============ -->
+<section class="rz" id="realizacje" aria-labelledby="rz-title">
+  <div class="rz__head">
+    <div>
+      <h2 class="rz__title" id="rz-title">
+        <span class="rz__title-light">Doskonałe brzmienie.</span>
+        <span class="rz__title-bold">Prawdziwe realizacje.</span>
+      </h2>
+      <p class="rz__lead">Każda przestrzeń wymaga indywidualnego podejścia. Prezentujemy wybrane realizacje Nautilus oraz instalacje naszych dealerów – od systemów stereo po zaawansowane konfiguracje kina domowego.</p>
+    </div>
+    <a class="rz-btn" href="#">Zobacz realizacje</a>
+  </div>
+
+  <div class="rz__grid">
+    <a class="rz-tile" href="#">
+      <img src="assets/realizacje/mangha-transrotor.jpg" alt="Gramofon Transrotor na kamiennym postumencie w galerii, na ścianach obrazy" width="1239" height="1660" loading="lazy" decoding="async" style="object-position: 50% 62%">
+      <span class="rz-tile__tag">Muzeum kultury Japońskiej Mangha</span>
+      <span class="rz-tile__cap">
+        <span class="rz-tile__title">Trzy marki, jeden pokój odsłuchowy</span>
+        <span class="rz-tile__meta">Warszawa · Accuphase, Dynaudio, Transrotor</span>
+      </span>
+    </a>
+    <a class="rz-tile" href="#">
+      <img src="assets/realizacje/loft.jpg" alt="Mężczyzna w salonie przed telewizorem, obok kolumny podłogowe i centralna" width="1000" height="750" loading="lazy" decoding="async" style="object-position: 50% 50%">
+      <span class="rz-tile__tag">Realizacja indywidualna</span>
+      <span class="rz-tile__cap">
+        <span class="rz-tile__title">System w&nbsp;salonie</span>
+        <span class="rz-tile__meta">Kraków · Dynaudio, Transrotor</span>
+      </span>
+    </a>
+    <a class="rz-tile" href="#">
+      <img src="assets/realizacje/gramofon-gitara.jpg" alt="Dłoń na gryfie gitary elektrycznej w zbliżeniu" width="1280" height="720" loading="lazy" decoding="async" style="object-position: 46% 50%">
+      <span class="rz-tile__tag">Realizacja indywidualna</span>
+      <span class="rz-tile__cap">
+        <span class="rz-tile__title">Wzmacniacz</span>
+        <span class="rz-tile__meta">Kraków · Dynaudio, Transrotor</span>
+      </span>
+    </a>
+    <a class="rz-tile" href="#">
+      <img src="assets/realizacje/kino-domowe.jpg" alt="Para ogląda film na dużym ekranie w domowym kinie" width="1280" height="675" loading="lazy" decoding="async" style="object-position: 35% 50%">
+      <span class="rz-tile__tag">Realizacja indywidualna</span>
+      <span class="rz-tile__cap">
+        <span class="rz-tile__title">Kino domowe w&nbsp;domu jednorodzinnym</span>
+        <span class="rz-tile__meta">Gdańsk · Dynaudio</span>
+      </span>
+    </a>
+    <a class="rz-tile" href="#">
+      <img src="assets/realizacje/wzmacniacz.jpg" alt="Płyta winylowa z ramieniem gramofonu w ciepłym świetle" width="1280" height="720" loading="lazy" decoding="async" style="object-position: 50% 50%">
+      <span class="rz-tile__tag">Realizacja indywidualna</span>
+      <span class="rz-tile__cap">
+        <span class="rz-tile__title">Konfiguracja z&nbsp;gramofonem</span>
+        <span class="rz-tile__meta">Kraków · Dynaudio, Transrotor</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 7. CENNIK ============
+     Tła slajdów: kolejne <div class="cn-slide"> w .cn__slides.
+     Klasa cn-slide--dim dodaje przyciemnienie (dla zdjęć bez niego).
+     Suwak sam dopasuje liczbę pozycji. -->
+<section class="cn" id="cennik" aria-labelledby="cn-title">
+  <div class="cn__slides" aria-roledescription="karuzela" aria-label="Zdjęcia w tle">
+    <div class="cn-slide cn-slide--dim is-active">
+      <img src="assets/cennik/cennik-1.jpg" alt="Mężczyzna słucha muzyki w salonie z kolumną podłogową i gramofonem na komodzie" width="2160" height="941" loading="lazy" decoding="async">
+    </div>
+    <div class="cn-slide">
+      <img src="assets/cennik/cennik-2.jpg" alt="Chromowany gramofon Transrotor z płytą winylową, odbijający się w ciemnym marmurze" width="1440" height="700" loading="lazy" decoding="async">
+    </div>
+    <div class="cn-slide">
+      <img src="assets/cennik/cennik-3.jpg" alt="Dyrygent z batutą przed orkiestrą symfoniczną, czarno-białe zdjęcie" width="1440" height="700" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="cn__panel">
+    <h2 class="cn__title" id="cn-title">Cennik</h2>
+    <a class="cn-btn" href="#">Zobacz cennik</a>
+    <p class="cn__text">Doskonały dźwięk zaczyna się od świadomego wyboru. Sprawdź nasz cennik i&nbsp;poznaj ofertę starannie wyselekcjonowanych urządzeń audio. Jeśli potrzebujesz wsparcia, pomożemy Ci znaleźć rozwiązanie idealnie dopasowane do Twoich potrzeb.</p>
+    <div class="cn-slider" role="slider" tabindex="0" aria-label="Zmień zdjęcie w tle" aria-orientation="horizontal">
+      <span class="cn-slider__track"></span>
+      <span class="cn-slider__thumb"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. NAJBLIŻSZE ODSŁUCHY I POKAZY ============ -->
+<section class="ev" id="wydarzenia" aria-labelledby="ev-title">
+  <div class="ev__head">
+    <h2 class="ev__title" id="ev-title">
+      <span class="ev__title-light">Najbliższe odsłuchy</span>
+      <span class="ev__title-bold">i&nbsp;pokazy.</span>
+    </h2>
+    <a class="ev-btn" href="#">Zobacz kalendarz</a>
+  </div>
+
+  <ul class="ev__list">
+    <li>
+      <a class="ev-row" href="#">
+        <time class="ev-row__date" datetime="2026-09-18">18.09</time>
+        <h3 class="ev-row__title">Prezentacja nowego Accuphase</h3>
+        <span class="ev-row__place">Salon partnerski, Warszawa</span>
+        <span class="ev-row__type">Prezentacja</span>
+      </a>
+    </li>
+    <li>
+      <a class="ev-row" href="#">
+        <time class="ev-row__date" datetime="2026-10-04">04.10</time>
+        <h3 class="ev-row__title">Dni otwarte z&nbsp;Dynaudio</h3>
+        <span class="ev-row__place">HiFi Studio, Poznań</span>
+        <span class="ev-row__type">Dni otwarte</span>
+      </a>
+    </li>
+    <li>
+      <a class="ev-row" href="#">
+        <time class="ev-row__date" datetime="2026-11-14">14.11</time>
+        <h3 class="ev-row__title">Audio Video Show 2026</h3>
+        <span class="ev-row__place">Warszawa</span>
+        <span class="ev-row__type">Targi</span>
+      </a>
+    </li>
+    <li>
+      <a class="ev-row" href="#">
+        <time class="ev-row__date" datetime="2026-11-28">28.11</time>
+        <h3 class="ev-row__title">Spotkanie z&nbsp;konstruktorem Estelon</h3>
+        <span class="ev-row__place">Audio Salon, Kraków</span>
+        <span class="ev-row__type">Spotkanie</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ 9. NEWSLETTER ============
+     Wysyłka: wpisz adres usługi mailingowej w data-endpoint formularza. -->
+<section class="nl" id="newsletter" aria-labelledby="nl-title">
+  <div class="nl__card">
+    <div class="nl__text">
+      <h2 class="nl__title" id="nl-title">
+        <span class="nl__title-light">Premiery, testy, wydarzenia</span>
+        <span class="nl__title-bold">ze świata naszych marek.</span>
+      </h2>
+      <p class="nl__lead">Jeden mail w&nbsp;miesiącu. Bez agresywnych popupów — rezygnacja w&nbsp;każdej chwili.</p>
+    </div>
+
+    <form class="nl__form" action="#" method="post" data-endpoint="" novalidate>
+      <div class="nl__field">
+        <label for="nl-email" class="sr-only">Adres e-mail</label>
+        <input id="nl-email" class="nl__input" type="email" name="email" autocomplete="email" inputmode="email" placeholder="twój@email.pl" required aria-describedby="nl-note nl-msg">
+      </div>
+      <button class="nl__btn" type="submit">Zapisz się</button>
+      <p class="nl__msg" id="nl-msg" role="status" aria-live="polite"></p>
+      <p class="nl__note" id="nl-note">Zapisując się, akceptujesz <a href="#">politykę prywatności</a>.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ STOPKA ============ -->
+<footer class="ft">
+  <div class="ft__wave" aria-hidden="true"><img src="assets/footer/footer-wave.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
+
+  <div class="ft__top">
+    <div class="ft__brand">
+      <a class="ft__logo" href="#main" aria-label="Nautilus — na górę strony">
+      <svg viewBox="56 58 1072 308" role="img" aria-labelledby="ft-logo-title" fill="#1a1a1a">
+      <title id="ft-logo-title">Nautilus — muzyka w Twoim domu</title>
+      <path d="M106.36,123.8c-4.08-6.81-5.91-12.26-11.47-19.18-.7,10.32.48,18.91.54,28.94l.71,112.14c.03,5.32.61,10.92,2.82,15.46,2.53,5.2,8.55,6.55,14.01,8.16.85,1.71.98,4.98.72,7.78h-55.06c-.22-2.37-.19-5.62.18-7.6,5.1-1.73,10.49-2.64,13.52-6.98,2.83-4.06,3.73-9.96,3.73-15.45l.03-145.37c0-5.63-.77-11.46-3.39-15.88-2.84-4.78-8.64-5.77-13.78-7.58-.62-1.89-.63-5.38-.1-7.69l47.24.17,75.21,124.84,18.1,31.91-1.58-124.8c-.08-5.97-.19-12.14-2.92-17.02-2.55-4.56-8.36-5.69-13.17-7.29-1.05-1.62-1-5.14-.46-7.77h53.59c1.14,1.69,1.27,6.25-.22,7.72-13.16,3.03-16.75,8.98-16.75,23.39l-.04,176.16-19.11.05L106.36,123.8h0Z"/>
+      <path fill="#f7941d" d="M965.91,118.62c12.27-.22,23.82,4.31,32.01,12.91,10.37,10.9,12,26.66,3.49,39.33,9,32.06-.79,65.74-25.77,87.89-34.89,30.94-88.17,29.07-120.8-4.31-22.27-22.79-30.04-55.33-20.51-85.89-6.75-12.37-4.78-26.33,4.52-36.53,8.22-9.02,19.92-13.46,32.43-13.52v69.41c-6.23.59-12.41-1.1-19-3.38-6.19,39.73,24.66,74.94,64.86,75.19,40.21.25,71.53-34.96,65.64-74.32-6.28,1.78-10.99,2.68-16.85,2.78l-.03-69.57h.01Z"/>
+      <path d="M528.48,262.39c3.49,4.78,9.03,5.19,14.35,6.68.46,2.08.51,5.15.3,8.11l-43.79,1.61c.21-9.63.88-17.19-.03-26.29-18.49,17.68-33.84,30.97-59.41,26.06-22.5-4.32-29.55-24.61-29.62-45.31l-.25-73.81c-.04-12.46-5.14-16.71-16.55-19.44l-.29-7.52,43.33-.07.07,85.8c0,8.31.96,16.34,2.45,24.1,2.35,12.29,12.26,19.35,24.57,19.09,9.25-.2,16.55-4.85,23.33-10.62,8-6.8,11.83-14.98,11.78-25.61l-.33-66.54c-.05-10.07-5.85-17.25-16.08-18.11-.84-2.24-.97-5.1-.57-8.12l43.1.11.08,115.57c0,4.78.8,10.54,3.55,14.3h.01Z"/>
+      <path d="M272.75,277.53c-14.42-4.1-23.14-15.65-24.46-29.72-4.12-44.13,55.54-50.48,87.53-52.2.49-14.68,1.27-40.44-13.26-48.21-9.62-5.15-22.19-5.32-31.79-.19-8.1,4.33-11.89,12.21-14.59,21.05l-20.03.18-.08-19.77c23.32-12.53,51.48-22.58,77.97-17.41,22.1,4.31,27.95,23.3,28,43.37l.18,73.54c.03,13.6,4.77,18.52,17.11,21.39l.23,7.58-41.62-.05.22-22.92c-8.34,6.51-13.63,12.16-21.47,16.93-13.09,7.96-28.69,10.78-43.94,6.44h0ZM292.6,261.97c19.63,2.99,39.57-8.82,42.89-28.85,1.34-8.09.21-16.44.37-24.9-23.44.1-65.32,3.71-61.19,35.87,1.26,9.79,7.44,16.27,17.93,17.87h0Z"/>
+      <path d="M1126.48,240.82c-3.45,49.33-70.85,40.79-104.04,31.91v-31.66l15.16.19c2.86,9.29,6.87,17.68,15.45,22.12,10.53,5.45,23.5,5.27,34.49,1.36,8.71-3.1,12.92-10.91,13.24-19.64.33-9.04-3.32-16.75-11.29-21.57-25.4-15.37-65.59-20.95-63.8-55.31,1.33-25.47,24.43-36.26,47.14-37.93,17.73-1.31,35.02.76,52.07,4.61l-.15,30.8-14.64-.19c-3.25-7.95-6.84-15.6-14.63-19.67-10.29-5.38-23.74-5.33-33.94-.19-7.12,3.58-10.15,10.36-10.29,17.27-.15,7.46,3.14,14.22,9.81,18.65,25.58,16.99,68.11,20.62,65.41,59.26h.01Z"/>
+      <path d="M643.77,251.55l7.07,8.08c-15.06,14.94-31.66,23.78-53.45,18.34-19.63-4.9-25.72-24.49-25.73-42.78l-.08-87.3-22.58-.27.41-7.78c24.66-3.18,23.52-25.38,26.77-44.7l21.61.15.17,37.12,48.96.06-.05,15.23-49.03.13.06,75.37c0,7.23,1.03,14.06,2.09,21.04,2.26,6.36,5.67,12.72,12.23,15.14,11.21,4.15,22.28.89,31.54-7.84h.01Z"/>
+      <path d="M763.98,269.59c5.67-1.87,11.22-2.83,13.85-7.94,2.44-4.73,3.12-10.78,3.12-16.6l.03-143.76c0-9.85.3-26.16-10.24-28.95l-9.25-2.44.13-7.8,45.47-1.56.08,186.53c0,14.19,3.91,19.46,16.78,22.49l.23,7.57h-60.17l-.04-7.53h0Z"/>
+      <path d="M675.64,269.72c4.39-1.81,9.25-2.75,11.94-6.38,2.97-4,4.23-9.91,4.23-15.22l.02-87.66c0-4.8-.97-10.22-3.77-13.77-3.2-4.05-9.01-4.72-13.87-6.12-1.11-1.88-1.04-6.21-.02-8.22l43.98-1.39.09,116.18c.01,13.35,3.28,19.28,16.2,22.24.68,1.73.75,4.93.49,7.72h-59.25l-.05-7.38h.01Z"/>
+      <path d="M693.27,67.41c11.57-2.59,21.89,4.78,24.31,15.16,2.56,11-4.43,21.79-15.23,24.27-10.73,2.46-21.41-3.94-24.24-14.47s3.31-22.3,15.16-24.96Z"/>
+      <rect fill="#f7941d" x="62.79" y="315.65" width="160.31" height="35.62"/>
+      <text font-family="Inter, sans-serif" font-size="69.41" textLength="872" lengthAdjust="spacingAndGlyphs" transform="translate(254.16 363.9)"><tspan x="0" y="0">MUZYKA W TWOIM DOMU</tspan></text>
+    </svg>
+      </a>
+      <address class="ft__company">
+        Nautilus Dystrybucja Sp. z o.o.<br>
+        ul. Malborska 24 12, 30-646 Kraków<br>
+        NIP 679-314-34-17
+      </address>
+      <ul class="ft__social" aria-label="Nautilus w mediach społecznościowych">
+        <li><a class="ft-social" href="#" aria-label="Facebook">FB</a></li>
+        <li><a class="ft-social" href="#" aria-label="Instagram">IG</a></li>
+        <li><a class="ft-social" href="#" aria-label="YouTube">YT</a></li>
+      </ul>
+    </div>
+
+    <nav class="ft__col" aria-label="Serwis">
+      <h2 class="ft__heading">Serwis</h2>
+      <ul class="ft__links">
+        <li><a href="#brands">Marki</a></li>
+        <li><a href="#aktualnosci">Aktualności</a></li>
+        <li><a href="#realizacje">Inspiracje / realizacje</a></li>
+        <li><a href="#wydarzenia">Wydarzenia</a></li>
+      </ul>
+    </nav>
+
+    <nav class="ft__col" aria-label="Dla klienta">
+      <h2 class="ft__heading">Dla klienta</h2>
+      <ul class="ft__links">
+        <li><a href="#dealerzy">Znajdź dealera</a></li>
+        <li><a href="#dealerzy">Lista dealerów</a></li>
+        <li><a href="#">Do pobrania</a></li>
+        <li><a href="#">Serwis</a></li>
+      </ul>
+    </nav>
+
+    <nav class="ft__col" aria-label="Kontakt">
+      <h2 class="ft__heading">Kontakt</h2>
+      <ul class="ft__links">
+        <li><a href="mailto:sklep@nautilus.net.pl">sklep@nautilus.net.pl</a></li>
+        <li><a href="tel:+48000000000">+48 00 000 00 00</a></li>
+        <li><a href="#">Kariera</a></li>
+        <li><a href="#">Panel dealera</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="ft__bottom">
+    <p class="ft__copy">© 2026 Nautilus Dystrybucja</p>
+    <ul class="ft__legal">
+      <li><a href="#">Polityka prywatności</a></li>
+      <li><a href="#">Cookies</a></li>
+      <li><a href="#">Regulamin</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/header.js"></script>
+<script src="js/hero-config.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/brands.js"></script>
+<script src="js/news.js"></script>
+<script src="js/featured.js"></script>
+<script src="js/dealers-data.js"></script>
+<script src="js/dealers.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/newsletter.js"></script>
+<script src="js/reveal.js"></script>
+</body>
+</html>

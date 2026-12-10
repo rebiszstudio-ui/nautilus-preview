@@ -1,0 +1,24 @@
+# Konfiguracja Netlify — strona statyczna, bez budowania.
+# Netlify publikuje zawartość tego folderu (index.html w katalogu głównym).
+
+[build]
+  publish = "."
+  command = ""
+
+# Nagłówki bezpieczeństwa dla wszystkich plików
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Zdjęcia, fonty i muzyka zmieniają się rzadko — przeglądarka trzyma je 7 dni.
+# (HTML, CSS i JS zostają przy domyślnym zachowaniu Netlify: zawsze świeża wersja.)
+# Po podmianie zdjęcia pod tą samą nazwą odwiedzający mogą widzieć starą
+# wersję do 7 dni — wtedy najlepiej zmienić nazwę pliku.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

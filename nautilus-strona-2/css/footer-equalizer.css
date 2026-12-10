@@ -1,0 +1,76 @@
+/* ==========================================================
+   STOPKA — FALA EQUALIZERA (tło stopki)
+   Projekt: assets/design/Footer_equalizer.pdf
+   Grafika: assets/footer/footer-wave.jpg — zdjęcie fali wyjęte
+   z PDF (1672 × 941 px, czarne tło).
+
+   Warstwy (od dołu): tło #040404 → fala → przyciemnienie
+   (gradient z PDF: #100f0e u góry, przezroczysty na dole) → treść.
+
+   Położenie jak w PDF przy 1440 px: fala 1219 × 686 px,
+   lewa krawędź 83 px, dół 105 px poniżej stopki (przycięty).
+   Przy węższych ekranach fala skaluje się z szerokością okna.
+
+   Animacja (delikatna, dodatek — PDF jest statyczny):
+   fala powoli „oddycha” w pionie i lekko pulsuje jasnością.
+   Przy ograniczeniu ruchu stoi.
+   ========================================================== */
+
+.ft {
+  --ft-ww: min(1219px, 84.65vw);   /* szerokość fali */
+}
+
+.ft__wave {
+  position: absolute;
+  z-index: 0;
+  left: calc(50% - var(--ft-ww) * 0.5224);   /* w PDF fala jest 27 px w lewo od środka */
+  bottom: calc(var(--ft-ww) * -0.0858);
+  width: var(--ft-ww);
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+}
+
+.ft__wave img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Czarne tło zdjęcia znika na ciemnym tle stopki */
+  mix-blend-mode: screen;
+  /* Miękkie wygaszenie boków — środkowa linia nie urywa się ostro.
+     Maska na samym obrazku: na kontenerze odcięłaby go od tła i zepsuła mieszanie. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  transform-origin: 50% 51%;      /* linia środkowa fali */
+  animation: ft-wave-breathe 9s ease-in-out infinite alternate,
+             ft-wave-glow 6s ease-in-out infinite alternate;
+}
+
+/* Przyciemnienie z PDF: pełne u góry, zanika do dołu */
+.ft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #100f0e 0%, rgb(20 19 18 / 0) 100%);
+  pointer-events: none;
+}
+
+@keyframes ft-wave-breathe {
+  0%   { transform: scaleY(1); }
+  50%  { transform: scaleY(0.9); }
+  100% { transform: scaleY(1.06); }
+}
+@keyframes ft-wave-glow {
+  from { filter: brightness(0.92); }
+  to   { filter: brightness(1.1); }
+}
+
+/* Telefon: fala szersza niż ekran (przycięta po bokach), żeby była czytelna */
+@media (max-width: 767px) {
+  .ft { --ft-ww: 165vw; }
+  .ft__wave { left: 50%; margin-left: calc(var(--ft-ww) / -2); bottom: calc(80px - 15vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft__wave img { animation: none; }
+}

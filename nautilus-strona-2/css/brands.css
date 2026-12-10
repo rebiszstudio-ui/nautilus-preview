@@ -1,0 +1,193 @@
+/* ==========================================================
+   Sekcja „Marki, które reprezentujemy” — projekt 1440 px
+   Reset, body i .sr-only są w base.css.
+   ========================================================== */
+
+.brands {
+  position: relative;
+  width: 100%;
+  height: 1243px;            /* z falą pod kafelkami — Section_marki_new.pdf */
+  /* tło na całą szerokość, treść w kolumnie 1344 px (1440 − 2 × 48) */
+  padding: 80px max(var(--gutter), calc((100% - var(--content)) / 2)) 0;
+  background: linear-gradient(180deg, #27241f 0%, #1c1a18 55%, #121110 100%);
+  font-family: Montserrat, sans-serif;
+  color: #e3ddd5;
+  overflow: hidden;
+}
+
+/* ---------- Nagłówek ---------- */
+.brands__head { display: flex; justify-content: space-between; align-items: flex-end; }
+.brands__title { margin: 0; font-size: 46px; line-height: 1.16; letter-spacing: -0.01em; color: #e6e0d8; }
+.brands__title span { display: block; }
+.brands__title-light { font-weight: 300; }
+.brands__title-bold { font-weight: 700; }
+.brands__cta { /* ciemny przycisk wg links/button_wszystkie aktualnosci.png (wys. 42 px) */
+  height: 42px; padding: 0 24px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #988b7e;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #91857a 0%, #635b51 50%, #3c342d 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  color: #ece6de; font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px; font-weight: 400; text-decoration: none;
+  transition: filter .3s ease;
+}
+.brands__cta:hover { filter: brightness(1.08); }
+.brands__cta:focus-visible { outline: 2px solid #d6b27a; outline-offset: 3px; }
+
+/* ---------- Wyszukiwarka + rozwijana lista ---------- */
+.finder { position: relative; z-index: 10; width: 324px; margin-top: 26px; }
+.finder__icon { position: absolute; left: 13px; top: 10.5px; pointer-events: none; }
+.finder__input {
+  width: 100%; height: 36px; padding: 0 46px 0 38px;
+  border: 1px solid #3b3734; border-radius: 2px; background: #1d1b19;
+  color: #e8e2da; font-family: Montserrat, sans-serif; font-size: 11px;
+  outline: none; transition: border-color .3s;
+}
+.finder__input::placeholder { color: #8f8981; }
+.finder__input:focus { border-color: #8c7d6b; }
+.finder__input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+.finder__chev {
+  position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #4a4541; border-radius: 2px; background: #24211f; cursor: pointer;
+  transition: border-color .25s ease, background .25s ease;
+}
+.finder__chev svg { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.finder__chev:hover { border-color: #8c7d6b; background: #2b2826; }
+.finder__chev:focus-visible { outline: 2px solid #d6b27a; outline-offset: 2px; }
+.finder.is-open .finder__chev { border-color: #8c7d6b; }
+.finder.is-open .finder__chev svg { transform: rotate(180deg); }
+
+.finder__list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+  margin: 0; padding: 6px 0; list-style: none;
+  background: rgba(29,27,25,.97); border: 1px solid #3b3734; border-radius: 2px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.5);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s linear .3s;
+}
+.finder.is-open .finder__list {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s;
+}
+.finder__item {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 0 14px;
+  border: 0; background: transparent; cursor: pointer; text-align: left;
+  font-family: Montserrat, sans-serif; font-size: 12px; color: #b9b1a7;
+  transition: background .2s ease, color .2s ease;
+}
+.finder__item::before {
+  content: ""; width: 4px; height: 4px; border-radius: 50%; background: #d6b27a;
+  opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .2s ease;
+}
+.finder__item:hover, .finder__item:focus-visible { background: rgba(255,255,255,.045); color: #f1ece6; outline: none; }
+.finder__item:hover::before, .finder__item:focus-visible::before, .finder__item.is-active::before { opacity: 1; transform: none; }
+.finder__item.is-active { color: #f1ece6; }
+.finder__item--all { color: #8f8981; font-size: 11px; border-bottom: 1px solid #2f2b28; margin-bottom: 4px; }
+.finder__none { padding: 8px 14px; font-size: 12px; color: #8f8981; }
+
+/* ---------- Siatka kafelków ---------- */
+.brands__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.brands__empty { margin: 40px 0 0; font-size: 15px; color: #9a938a; }
+
+/* Kafelek — stan primary */
+.tile {
+  position: relative; height: 307px; border-radius: 4px;
+  border: 1px solid rgba(201,184,160,.30);
+  background: linear-gradient(180deg, #242220 0%, #1f1e1c 52%, #2a2825 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 14px 34px rgba(0,0,0,.35);
+  overflow: hidden;
+  transition: border-color .5s ease, transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
+}
+.tile::before { /* ciepłe rozjaśnienie dołu (secondary) */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(120,109,96,.42) 100%);
+  opacity: 0; transition: opacity .6s ease;
+}
+.tile::after { /* złota linia na dole */
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(214,178,122,0), rgba(214,178,122,.85) 50%, rgba(214,178,122,0));
+  opacity: .65; transition: opacity .6s ease, left .6s ease, right .6s ease;
+}
+.tile__logo {
+  position: absolute; top: 0; left: 0; right: 0; height: 230px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.tile__logo img { display: block; }
+.tile__name { font-weight: 700; font-style: italic; font-size: 25px; letter-spacing: .02em; text-transform: uppercase; color: #e4dcd0; }
+
+.tile__actions { position: absolute; top: 214px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+.tile__btn {
+  width: 128px; height: 43px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(221,206,186,.30); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  font-family: Inter, system-ui, sans-serif; font-size: 12px; letter-spacing: .02em;
+  color: #ebe5dd; text-decoration: none;
+  clip-path: inset(0 0 100% 0 round 4px); /* ukryty w stanie primary */
+  transition: clip-path .55s cubic-bezier(.2,.7,.2,1), border-color .3s ease, background .3s ease;
+}
+.tile__btn span { opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; }
+.tile__btn:hover { border-color: rgba(232,214,186,.65); background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)); color: #fff; }
+.tile__btn:focus-visible { outline: 2px solid #d6b27a; outline-offset: 2px; }
+
+/* Kafelek — stan secondary (hover / fokus) */
+.tile:hover, .tile:focus-within {
+  border-color: rgba(214,190,154,.55); transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 18px 40px rgba(0,0,0,.45);
+}
+.tile:hover::before, .tile:focus-within::before { opacity: 1; }
+.tile:hover::after, .tile:focus-within::after { opacity: 1; left: 8%; right: 8%; }
+.tile:hover .tile__logo, .tile:focus-within .tile__logo { transform: translateY(-23px); }
+.tile:hover .tile__btn, .tile:focus-within .tile__btn { clip-path: inset(0 0 0 0 round 4px); }
+.tile:hover .tile__btn span, .tile:focus-within .tile__btn span { opacity: 1; transform: none; transition-delay: .15s; }
+
+/* ---------- Fala dźwiękowa pod kafelkami ----------
+   Projekt: assets/design/Section_marki_new.pdf — fala 913 × 514 px,
+   lewa krawędź 241 px, góra 821 px, krycie 56 %, dół przycięty przez sekcję.
+   Grafika ta sama co w stopce (czarne tło znika dzięki mix-blend-mode: screen).
+   Animacja (delikatna): fala powoli „oddycha” w pionie. */
+.bw {
+  position: absolute;
+  left: calc(50% - 479px);   /* w PDF fala jest 22 px w lewo od środka */
+  top: 821px;
+  width: 913px;
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+}
+.bw img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .56;
+  mix-blend-mode: screen;
+  /* miękkie wygaszenie boków — środkowa linia nie urywa się ostro */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  transform-origin: 50% 51%;
+  animation: bw-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes bw-breathe {
+  0%   { transform: scaleY(1); }
+  50%  { transform: scaleY(.9); }
+  100% { transform: scaleY(1.06); }
+}
+
+/* ---------- Światło spotowe za kursorem ---------- */
+.spot {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  opacity: 0; transition: opacity .8s ease; mix-blend-mode: screen;
+  --sx: 50%; --sy: 40%;
+  background:
+    radial-gradient(260px circle at var(--sx) var(--sy), rgba(255,232,196,.085), rgba(255,232,196,0) 70%),
+    radial-gradient(620px circle at var(--sx) var(--sy), rgba(214,178,122,.06), rgba(214,178,122,0) 72%);
+}
+.spot.is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bw img { animation: none; }
+  .tile, .tile__logo, .tile__btn, .tile__btn span, .spot, .finder__list { transition: none; }
+}

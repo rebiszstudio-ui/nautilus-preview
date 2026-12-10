@@ -1,0 +1,133 @@
+/* ==========================================================
+   SEKCJA: Newsletter
+   Projekt: links/Section_newsletter.pdf — 1440 × 400 px.
+   Jasna karta 1080 × 236 px na ciemnym tle. Fonty z PDF:
+   nagłówek 32 px, opis 14,5 px, pole 15,5 px, przycisk i zgoda 12 px.
+   Klasy mają prefiks nl- (newsletter).
+   ========================================================== */
+
+.nl {
+  padding: 82px var(--gutter);
+  background: #181615;
+  font-family: var(--f-body);
+}
+
+.nl__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 425px;
+  align-items: start;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 49px 48px 50px;
+  background: #eceae6;
+  color: #111;
+}
+
+/* ---------- Tekst ---------- */
+.nl__title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 39px;
+  letter-spacing: -0.005em;
+  color: #111;
+}
+.nl__title span { display: block; }
+.nl__title-light { font-family: var(--f-body); font-weight: 300; }
+.nl__title-bold { font-family: var(--f-head); font-weight: 700; }
+
+.nl__lead {
+  max-width: 440px;
+  margin: 13px 0 0;
+  font-size: 14.5px;
+  line-height: 23px;
+  color: rgb(17 17 17 / 0.6);
+}
+
+/* ---------- Formularz ---------- */
+.nl__form { margin: 2.5px 0 0; }
+
+.nl__field { position: relative; }
+.nl__input {
+  display: block;
+  width: 100%;
+  height: 54px;
+  padding: 0 17px;
+  border: 1px solid #d3d2d0;
+  border-radius: 4px;
+  background: #f5f4f2;
+  color: #111;
+  font-family: var(--f-body);
+  font-size: 15.5px;
+  outline: none;
+  transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.nl__input::placeholder { color: #8f8981; }
+.nl__input:hover { border-color: #bdb6ad; }
+.nl__input:focus { border-color: #8f857b; background: #fff; box-shadow: 0 0 0 3px rgb(214 178 122 / 0.22); }
+.nl__form.is-invalid .nl__input { border-color: #b0563f; box-shadow: 0 0 0 3px rgb(176 86 63 / 0.14); }
+
+.nl__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  margin-top: 10px;
+  border: 1px solid #7c7468;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #8f857b 0%, #655d54 50%, #3b342d 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 4px 12px rgb(43 39 36 / 0.16);
+  color: #f1ece6;
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter .3s ease, box-shadow .3s ease;
+}
+.nl__btn:hover { filter: brightness(1.1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px rgb(43 39 36 / 0.22); }
+.nl__btn:disabled { cursor: progress; filter: saturate(.6) brightness(1.05); }
+
+.nl__note {
+  margin: 11px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(17 17 17 / 0.5);
+}
+.nl__note a { color: inherit; text-decoration: underline; text-decoration-color: rgb(17 17 17 / 0.25); text-underline-offset: 2px; transition: color .2s ease, text-decoration-color .2s ease; }
+.nl__note a:hover { color: #111; text-decoration-color: currentColor; }
+
+/* Komunikat pod formularzem (błąd / informacja) */
+.nl__msg {
+  min-height: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.nl__msg.is-on { margin-top: 8px; opacity: 1; transform: none; }
+.nl__msg--error { color: #9a3f2b; }
+.nl__msg--ok { color: #4f6b45; }
+
+/* Fokus z klawiatury */
+.nl a:focus-visible,
+.nl button:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+/* ==========================================================
+   Tablet i telefon: formularz pod tekstem
+   ========================================================== */
+@media (max-width: 1099px) {
+  .nl { padding: 64px 32px; }
+  .nl__card { grid-template-columns: 1fr; gap: 28px; padding: 44px 40px; }
+  .nl__lead { max-width: none; }
+}
+@media (max-width: 767px) {
+  .nl { padding: 48px 16px; }
+  .nl__card { padding: 32px 20px; }
+  .nl__title { font-size: 26px; line-height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl *, .nl *::before, .nl *::after { transition: none !important; }
+}

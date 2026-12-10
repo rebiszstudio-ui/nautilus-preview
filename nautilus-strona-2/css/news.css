@@ -1,0 +1,471 @@
+/* ==========================================================
+   SEKCJA: Aktualności, testy, recenzje, nagrody i wydarzenia
+   Galeria 3D (korytarz wystawowy) na ciemnym tle ze złotymi akcentami.
+   Logika i wpisy: js/news.js. Klasy mają prefiks nw- (news).
+   ========================================================== */
+
+.nw {
+  position: relative;
+  padding: 80px max(var(--gutter), calc((100% - var(--content)) / 2)) 64px;
+  background: linear-gradient(180deg, #121110 0%, #191715 100%);
+  color: #e6e0d8;
+  font-family: var(--f-body);
+}
+
+/* ---------- Nagłówek ---------- */
+.nw__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.nw__title {
+  margin: 0;
+  font-size: 42px;
+  line-height: 48px;
+  letter-spacing: -0.01em;
+  color: #e6e0d8;
+}
+.nw__title span { display: block; }
+.nw__title-light { font-family: var(--f-body); font-weight: 300; }
+.nw__title-bold { font-family: var(--f-head); font-weight: 700; }
+
+/* Ciemny przycisk jak „Wszystkie marki” */
+.nw-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 24px;
+  margin-bottom: 4px;
+  border: 1px solid #988b7e;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #91857a 0%, #635b51 50%, #3c342d 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  color: #ece6de;
+  font-size: 12px;
+  text-decoration: none;
+  transition: filter .3s ease;
+}
+.nw-btn:hover { filter: brightness(1.08); }
+
+/* ---------- Działy + przełącznik widoku ---------- */
+.nw__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 28px;
+}
+.nw__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nw-chip {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid rgb(214 178 122 / 0.22);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #24211e 0%, #1a1816 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  color: #cfc6bb;
+  font-family: var(--f-body);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease;
+}
+.nw-chip:hover { border-color: rgb(214 178 122 / 0.55); color: #f1ece6; }
+.nw-chip[aria-pressed="true"] {
+  border-color: #d6b27a;
+  background: linear-gradient(180deg, #e2c79a 0%, #c9a76f 55%, #a98654 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 18px rgb(214 178 122 / 0.16);
+  color: #1a1714;
+}
+
+.nw-toggle {
+  display: flex;
+  padding: 3px;
+  border: 1px solid rgb(214 178 122 / 0.22);
+  border-radius: 99px;
+  background: #161412;
+}
+.nw-toggle[hidden] { display: none; }
+.nw-toggle button {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #a59c91;
+  font-family: var(--f-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease;
+}
+.nw-toggle button:hover { color: #ece6de; }
+.nw-toggle button[aria-pressed="true"] { background: #d6b27a; color: #1a1714; }
+
+/* ---------- Scena galerii ---------- */
+.nw-gallery { position: relative; margin-top: 20px; }
+
+.nw-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: min(80vh, 780px);
+  overflow: hidden;
+  border: 1px solid rgb(214 178 122 / 0.14);
+  border-radius: 6px;
+  background: #0f0e0d;
+  container-type: inline-size;
+  outline: none;
+}
+.nw-stage:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 4px; }
+
+.nw-gl {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;          /* pion przewija stronę, poziom przesuwa galerię */
+}
+.nw-gl.is-drag { cursor: grabbing; }
+.nw-gl.is-hover { cursor: pointer; }
+
+.nw-mono {
+  font-family: var(--f-body);
+  font-weight: 500;
+  font-size: clamp(9px, .8cqw, 11px);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.nw-ui { position: absolute; z-index: 3; pointer-events: none; }
+.nw-ui[hidden] { display: none; }
+.nw-ui * { pointer-events: auto; }
+
+.nw-now { left: clamp(16px, 2.2cqw, 32px); top: clamp(16px, 2.2cqw, 32px); }
+.nw-now .nw-mono { color: #9a9188; }
+.nw-now__title {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--f-head);
+  font-size: clamp(18px, 2cqw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ece6de;
+  transition: opacity .3s ease;
+}
+.nw-now__title::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin-top: 10px;
+  background: var(--c-gold);
+}
+
+.nw-count {
+  left: clamp(16px, 2.2cqw, 32px);
+  bottom: clamp(16px, 2.2cqw, 32px);
+  color: #9a9188;
+}
+.nw-count b { color: var(--c-gold); font-weight: 500; }
+
+.nw-nav {
+  right: clamp(16px, 2.2cqw, 32px);
+  bottom: clamp(16px, 2.2cqw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.nw-nav__btns { display: flex; gap: 8px; }
+.nw-nav button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(214 178 122 / 0.35);
+  border-radius: 50%;
+  background: rgb(20 18 16 / 0.7);
+  color: #ece6de;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.nw-nav button:hover { background: var(--c-gold); border-color: var(--c-gold); color: #1a1714; }
+.nw-nav__hint { margin: 0; line-height: 1.7; text-align: right; color: #7f776e; }
+
+.nw-pill {
+  position: absolute;
+  z-index: 4;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: var(--c-gold);
+  color: #1a1714;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(14px, -50%) scale(.9);
+  transition: opacity .15s ease, transform .15s ease;
+}
+.nw-pill.is-on { opacity: 1; transform: translate(14px, -50%) scale(1); }
+.nw-pill i { font-style: normal; }
+
+.nw-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #2a2622 0%, #0f0e0d 70%);
+  color: var(--c-gold);
+  transition: opacity .8s ease;
+}
+.nw-loader.is-off { opacity: 0; pointer-events: none; }
+
+/* ---------- Widok listy ---------- */
+.nw-list {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: clamp(20px, 3cqw, 44px);
+  overflow-y: auto;
+  background: #121110;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.nw-list.is-on { opacity: 1; pointer-events: auto; }
+.nw-list__sec + .nw-list__sec { margin-top: 36px; }
+.nw-list h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(214 178 122 / 0.2);
+  font-family: var(--f-head);
+  font-size: 22px;
+  font-weight: 700;
+  color: #ece6de;
+}
+.nw-list h3 span { color: var(--c-gold); }
+.nw-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+.nw-lcard {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nw-lcard__th {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgb(214 178 122 / 0.18);
+  border-radius: 4px;
+  background: #1c1a18;
+}
+.nw-lcard__th img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.nw-lcard:hover .nw-lcard__th img { transform: scale(1.04); }
+.nw-lcard__t {
+  display: block;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 22px;
+  color: #ece6de;
+  transition: color .3s ease;
+}
+.nw-lcard:hover .nw-lcard__t { color: #fff; }
+.nw-lcard small { display: block; margin-top: 6px; color: #9a9188; }
+
+/* ---------- Karta wpisu ---------- */
+.nw-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 60% 40%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #141210;
+  color: #ece6de;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+.nw-modal.is-on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+
+.nw-modal__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #2b2723 0%, #0f0e0d 75%);
+}
+.nw-modal__media img {
+  display: block;
+  max-width: 86%;
+  max-height: 82%;
+  object-fit: contain;
+  outline: 1px solid rgb(214 178 122 / 0.4);
+  outline-offset: 6px;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.55);
+  transform: scale(.96);
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.nw-modal.is-on .nw-modal__media img { transform: none; }
+
+.nw-modal__info {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.4vw, 52px) clamp(22px, 3vw, 44px) clamp(20px, 2.2vw, 32px);
+  overflow-y: auto;
+  border-left: 1px solid rgb(214 178 122 / 0.14);
+}
+.nw-modal__tag { color: var(--c-gold); font-size: 11px; }
+.nw-modal__title {
+  margin: 12px 0 16px;
+  font-family: var(--f-head);
+  font-size: clamp(22px, 2.3vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.nw-modal__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; font-size: 10px; }
+.nw-modal__meta span {
+  padding: 5px 10px;
+  border: 1px solid rgb(214 178 122 / 0.3);
+  border-radius: 99px;
+  color: #cfc6bb;
+}
+.nw-modal__lead { margin: 0; font-size: 17px; line-height: 1.6; color: #e6e0d8; }
+.nw-modal__text { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: #a59c91; }
+.nw-modal__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 24px; }
+.nw-mbtn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid #626362;
+  border-radius: 4px;
+  color: #f0ebe5;
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color .3s ease, filter .3s ease;
+}
+.nw-mbtn:hover { border-color: var(--c-gold); }
+.nw-mbtn--fill {
+  border-color: #d6b27a;
+  background: linear-gradient(180deg, #e2c79a 0%, #c9a76f 55%, #a98654 100%);
+  color: #1a1714;
+  font-weight: 500;
+}
+.nw-mbtn--fill:hover { filter: brightness(1.08); }
+
+.nw-modal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+.nw-modal__foot .nw-mcount { color: #9a9188; }
+.nw-modal__foot button,
+.nw-modal__close {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgb(214 178 122 / 0.35);
+  border-radius: 99px;
+  background: rgb(20 18 16 / 0.6);
+  color: #ece6de;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.nw-modal__foot button:hover,
+.nw-modal__close:hover { background: var(--c-gold); border-color: var(--c-gold); color: #1a1714; }
+.nw-modal__close { position: absolute; top: 16px; right: 16px; z-index: 2; }
+
+.nw__note { margin: 14px 0 0; font-size: 12px; color: #7f776e; }
+
+/* Fokus z klawiatury */
+.nw a:focus-visible,
+.nw button:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+/* ==========================================================
+   Tablet: wyższa scena, karta wpisu w pionie
+   ========================================================== */
+@media (max-width: 1099px) {
+  .nw { padding-top: 64px; padding-bottom: 56px; }
+  .nw__title { font-size: 38px; line-height: 44px; }
+  .nw-stage { aspect-ratio: 4 / 3; }
+  .nw-modal { grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
+  .nw-modal__info { border-left: 0; border-top: 1px solid rgb(214 178 122 / 0.14); }
+}
+
+/* ==========================================================
+   Telefon: działy przewijane w poziomie, karta wpisu na cały ekran
+   ========================================================== */
+@media (max-width: 767px) {
+  .nw { padding: 52px 16px 48px; }
+  .nw__head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .nw__title { font-size: 30px; line-height: 36px; }
+  .nw__filters {
+    flex-wrap: nowrap;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nw__filters::-webkit-scrollbar { display: none; }
+  .nw-stage { aspect-ratio: 4 / 5; max-height: 74vh; }
+  .nw-nav__hint { display: none; }
+  .nw-list__grid { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .nw-lcard__t { font-size: 14px; line-height: 19px; }
+  .nw-modal {
+    position: fixed;
+    z-index: 60;
+    border-radius: 0;
+    grid-template-rows: 36vh 1fr;
+  }
+  .nw-modal__info { padding: 24px 16px 16px; }
+  .nw-modal__close { top: 12px; right: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nw *, .nw *::before, .nw *::after { transition: none !important; }
+}

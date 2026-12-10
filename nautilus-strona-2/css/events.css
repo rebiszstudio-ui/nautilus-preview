@@ -1,0 +1,154 @@
+/* ==========================================================
+   SEKCJA: Najbliższe odsłuchy i pokazy
+   Projekt: links/Section_pokazy.pdf — 1440 × 562 px.
+   Fonty z PDF: nagłówek 42, przycisk i data 16, tytuł 21, miejsce 13, typ 10 px.
+   Kolumny (od krawędzi treści): data +6, tytuł +140, miejsce +779, typ +1188 px.
+   Klasy mają prefiks ev- (events).
+   ========================================================== */
+
+.ev {
+  padding: 76px max(var(--gutter), calc((100% - var(--content)) / 2)) 77px;
+  background: #eceae6;
+  color: #111;
+  font-family: var(--f-body);
+}
+
+/* ---------- Nagłówek ---------- */
+.ev__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.ev__title {
+  margin: 0;
+  font-size: 42px;
+  line-height: 48px;
+  letter-spacing: -0.01em;
+  color: #111;
+}
+.ev__title span { display: block; }
+.ev__title-light { font-family: var(--f-body); font-weight: 300; }
+.ev__title-bold { font-family: var(--f-head); font-weight: 700; }
+
+/* Jasny przycisk „Zobacz kalendarz” (175 × 47 px) */
+.ev-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 47px;
+  padding: 0 22px;
+  border: 1px solid #e3d6c6;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ebe6df 0%, #e5ddd3 50%, #e4dcd4 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 2px 8px rgb(60 48 36 / 0.06);
+  color: #332e2a;
+  font-size: 16px;
+  text-decoration: none;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.ev-btn:hover { border-color: #d4c2ad; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 6px 16px rgb(60 48 36 / 0.1); }
+
+/* ---------- Lista wydarzeń ---------- */
+.ev__list {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #d9d8d5;
+}
+.ev__list li { border-bottom: 1px solid #d9d8d5; }
+
+.ev-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 639fr) minmax(0, 409fr) minmax(0, 156fr);
+  align-items: center;
+  height: 70px;
+  color: inherit;
+  text-decoration: none;
+  isolation: isolate;
+}
+/* Delikatne podświetlenie wiersza po najechaniu */
+.ev-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.45);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.ev-row:hover::before,
+.ev-row:focus-visible::before { opacity: 1; }
+
+.ev-row__date {
+  padding-left: 6px;
+  font-family: var(--f-head);
+  font-size: 16px;
+  font-weight: 700;
+  color: #e2c39b;
+  font-variant-numeric: tabular-nums;
+  transition: color .35s ease;
+}
+.ev-row:hover .ev-row__date { color: #c9a36f; }
+
+.ev-row__title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 26px;
+  color: #111;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.ev-row:hover .ev-row__title { transform: translateX(6px); }
+
+.ev-row__place {
+  font-size: 13px;
+  color: rgb(17 17 17 / 0.62);
+}
+.ev-row__type {
+  font-family: var(--f-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgb(17 17 17 / 0.5);
+}
+
+/* Fokus z klawiatury */
+.ev a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+/* ==========================================================
+   Tablet: typ pod miejscem
+   ========================================================== */
+@media (max-width: 1099px) {
+  .ev { padding-top: 64px; padding-bottom: 64px; }
+  .ev__title { font-size: 38px; line-height: 44px; }
+  .ev-row { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 220px); height: auto; min-height: 70px; padding: 14px 0; }
+  .ev-row__type { grid-column: 3; margin-top: 4px; }
+  .ev-row__place { grid-column: 3; grid-row: 1; }
+  .ev-row__title { grid-row: 1 / 3; grid-column: 2; padding-right: 24px; }
+  .ev-row__date { grid-row: 1 / 3; }
+}
+
+/* ==========================================================
+   Telefon: wiersz jako karta — data i typ, tytuł, miejsce
+   ========================================================== */
+@media (max-width: 767px) {
+  .ev { padding: 52px 16px 56px; }
+  .ev__head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .ev__title { font-size: 30px; line-height: 36px; }
+  .ev__list { margin-top: 26px; }
+  .ev-row { grid-template-columns: auto 1fr; gap: 4px 12px; padding: 16px 0; }
+  .ev-row__date { grid-row: 1; grid-column: 1; padding-left: 0; font-size: 14px; }
+  .ev-row__type { grid-row: 1; grid-column: 2; margin-top: 0; justify-self: end; }
+  .ev-row__title { grid-row: 2; grid-column: 1 / -1; padding-right: 0; font-size: 18px; line-height: 24px; }
+  .ev-row__place { grid-row: 3; grid-column: 1 / -1; }
+  .ev-row::before { inset: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev *, .ev *::before, .ev *::after { transition: none !important; }
+}

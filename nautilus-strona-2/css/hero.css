@@ -1,0 +1,573 @@
+/* NAUTILUS — Hero Banner: trzy pokrętła sterują muzyką, galerią 3D i światłem. Wszystkie klasy mają prefiks nh-. */
+
+/* Font DM Sans osadzony lokalnie (licencja: assets/fonts/OFL.txt). */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/dm-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.nh {
+  --k: clamp(112px, min(11.4vw, 20svh), 176px);  /* średnica pokrętła galerii */
+  --k-small: calc(var(--k) * 0.46);              /* średnica pokręteł audio i light */
+  --w: min(60vw, calc((100svh - var(--nh-offset, 0px) - var(--k) * 1.6 - 88px) * 1.8));
+  --h: calc(var(--w) / 1.8);
+  --tilt: -19deg;
+  --tilt-shift: -0.047;                          /* przechył optycznie przesuwa panel, to go centruje */
+  --r-k: 0.8660254;                        /* apotema sześciokąta dla szerokości 1; nadpisuje script */
+  --r: calc(var(--w) * var(--r-k));
+  --step: 60deg;
+  --radius: 14px;
+  --silver: rgb(222 224 228);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--nh-offset, 0px));
+  padding-block: 44px 24px;
+  overflow: clip;
+  background: #000;
+  color: #fff;
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* body: style bazowe są w base.css */
+
+.nh *, .nh *::before, .nh *::after { box-sizing: border-box; }
+
+.nh-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Światło sceny: warstwy poza panelem ───────────── */
+
+/* Wartości --l-* wylicza script z pozycji pokrętła light. */
+.nh-ambient {
+  position: absolute;
+  inset: 0;
+  opacity: var(--l-ambient, 0.6);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 72% at 50% 36%, rgb(66 60 56 / 0.5), rgb(50 46 44 / 0.34) 58%, transparent 100%),
+    linear-gradient(rgb(11 11 13 / 0.7), rgb(11 11 13 / 0.7));
+}
+
+/* Reflektory sceny: dwie pary u góry, wiązki kończą się na panelu, bo leżą pod nim. */
+.nh-spots {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--l-spots, 0);
+  pointer-events: none;
+}
+
+.nh-beam {
+  position: absolute;
+  top: 1%;
+  left: var(--x);
+  width: 0;
+  height: 0;
+}
+
+.nh-beam--l1 { --x: 11.3%; --turn: -21deg; }
+.nh-beam--l2 { --x: 17%; --turn: -24deg; }
+.nh-beam--r1 { --x: 81.4%; --turn: 19deg; }
+.nh-beam--r2 { --x: 89.4%; --turn: 14deg; }
+
+.nh-beam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40vmax;
+  width: 80vmax;
+  height: 70vmax;
+  background: conic-gradient(from 156deg at 50% 0, transparent 0deg, rgb(255 214 176 / 0.14) 7deg, rgb(255 216 180 / 0.52) 18deg, rgb(255 222 188 / 0.7) 24deg, rgb(255 216 180 / 0.52) 30deg, rgb(255 214 176 / 0.14) 41deg, transparent 48deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 0, #000 0%, rgb(0 0 0 / 0.5) 13%, rgb(0 0 0 / 0.14) 32%, transparent 60%);
+  mask-image: radial-gradient(circle at 50% 0, #000 0%, rgb(0 0 0 / 0.5) 13%, rgb(0 0 0 / 0.14) 32%, transparent 60%);
+  transform: rotate(var(--turn));
+  transform-origin: 50% 0;
+  filter: blur(14px);
+}
+
+.nh-beam::after {
+  content: "";
+  position: absolute;
+  top: -44px;
+  left: -44px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 8%, rgb(255 238 218 / 0.82) 12%, rgb(255 216 174 / 0.3) 24%, rgb(255 206 160 / 0.08) 48%, transparent 70%);
+}
+
+/* Dwa boczne źródła światła, widoczne przez plamy pod panelem. Panel przykrywa je od góry. */
+.nh-floor {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: 60%;
+  height: 90%;
+  opacity: var(--l-floor, 0.84);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 5% 1.5% at 27.5% 50%, rgb(255 234 204 / 0.98), rgb(255 212 166 / 0.46) 55%, transparent 100%),
+    radial-gradient(ellipse 13% 2.6% at 28% 50%, rgb(255 204 154 / 0.76), rgb(255 188 138 / 0.24) 52%, transparent 100%),
+    radial-gradient(ellipse 25% 6.5% at 28.5% 51%, rgb(255 188 134 / 0.26), rgb(255 180 124 / 0.08) 56%, transparent 100%),
+    radial-gradient(ellipse 11% 15% at 28% 55%, rgb(255 190 140 / 0.22), transparent 100%),
+    radial-gradient(ellipse 4.6% 1.4% at 72.5% 55.5%, rgb(255 234 204 / 0.94), rgb(255 212 166 / 0.42) 55%, transparent 100%),
+    radial-gradient(ellipse 12% 2.4% at 73% 55.5%, rgb(255 204 154 / 0.7), rgb(255 188 138 / 0.22) 52%, transparent 100%),
+    radial-gradient(ellipse 24% 6% at 74% 56%, rgb(255 188 134 / 0.24), rgb(255 180 124 / 0.07) 56%, transparent 100%),
+    radial-gradient(ellipse 11% 13% at 74% 60%, rgb(255 190 140 / 0.2), transparent 100%);
+}
+
+/* ── Scena 3D ──────────────────────────────────────── */
+
+.nh-stage {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  perspective: calc(var(--w) * 1.6);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nh-stage.is-dragging { cursor: grabbing; }
+
+/* Przechył całej karuzeli wokół środka przedniego panelu, jak na referencjach. */
+.nh-tilt {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--w) * var(--tilt-shift))) rotateY(var(--tilt));
+  transform-style: preserve-3d;
+}
+
+.nh-prism {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--r) * -1));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.nh-face {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));
+}
+
+.nh-face__clip {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+
+.nh-face__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Tylko neutralna czerń poniżej stanu normal: przygasza zdjęcie, nie zmieniając jego barw. */
+.nh-face__shade {
+  position: absolute;
+  inset: -1px;
+  background: #000;
+  opacity: var(--l-shade, 0);
+  pointer-events: none;
+}
+
+.nh-face__dim {
+  position: absolute;
+  inset: -1px;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Metaliczna krawędź leży tuż poza zdjęciem: srebrna zawsze, ciepła wraz ze światłem. */
+.nh-face__edge {
+  position: absolute;
+  inset: -1px;
+  border-radius: calc(var(--radius) + 1px);
+  box-shadow: inset 0 0 0 1px rgb(206 208 212 / 0.5);
+  pointer-events: none;
+}
+
+.nh-face__edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 226 192 / 0.95);
+  opacity: var(--l-edge, 1);
+}
+
+/* Poświata i cień należą do panelu, ale gasną, gdy panel odchodzi z przodu. */
+.nh-face__halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nh-face__halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  box-shadow:
+    0 -5px 34px rgb(255 178 118 / 0.62),
+    0 -1px 8px rgb(255 216 174 / 0.8),
+    0 8px 36px rgb(255 178 118 / 0.42);
+  opacity: var(--l-halo, 0.72);
+}
+
+.nh-face__halo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  box-shadow: calc(var(--w) * 0.06) calc(var(--w) * 0.012) calc(var(--w) * 0.05) rgb(0 0 0 / 0.86);
+  opacity: var(--l-shadow, 0.3);
+}
+
+/* Panel bez pliku pozostaje pusty, ale jego kształt i nazwa brakującego pliku są widoczne. */
+.nh-face__clip:has(.nh-face__missing) { background: #1a1a1a; }
+
+.nh-face__missing {
+  position: absolute;
+  top: 28%;
+  left: 0;
+  right: 0;
+  padding: 0 16px;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Galerię buduje JS, więc bez niego sterowanie jest ukryte. */
+.nh:not(.nh--ready) .nh-control { display: none; }
+
+/* ── Pasek sterowania: Scena · Dźwięk · Światło ───── */
+
+.nh-control {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 4.2vw, 64px);
+  width: min(92vw, 1080px);
+  margin-top: clamp(36px, 7svh, 84px);
+  color: rgb(255 255 255 / 0.72);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+/* Marka i model zostają w kodzie (pokrętło podaje je czytnikom ekranu), ale pasek ich nie pokazuje. */
+.nh-caption { display: none; }
+
+.nh-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+}
+
+.nh-group__label { white-space: nowrap; }
+
+.nh-ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+.nh-sep {
+  flex: none;
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.18), transparent);
+}
+
+.nh-counter {
+  margin-left: 18px;
+  color: rgb(255 255 255 / 0.55);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nh-counter__now { color: #fff; font-weight: 500; }
+
+/* ── Pokrętło sceny: pierścień kresek, pomarańczowy wskaźnik ── */
+
+.nh-dial {
+  --size: 56px;
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  margin-left: 10px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Większe pole chwytu niż widoczny pierścień. */
+.nh-dial::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+
+.nh-dial.is-dragging { cursor: grabbing; }
+
+.nh-dial > * {
+  position: absolute;
+  pointer-events: none;
+}
+
+.nh-dial__scale {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.nh-tick {
+  stroke: var(--silver);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  opacity: 0.26;
+}
+
+.nh-tick--major { opacity: 0.4; }
+.nh-tick--active { opacity: 0.75; transition: opacity 0.3s; }
+
+.nh-dial__pointer {
+  inset: 0;
+  will-change: transform;
+}
+
+.nh-dial__pointer i {
+  position: absolute;
+  top: -6%;
+  left: 50%;
+  width: 2px;
+  height: 30%;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: linear-gradient(#f6a35a, #d8692b);
+  box-shadow: 0 0 6px rgb(243 140 70 / 0.7);
+}
+
+/* ── Suwaki: cienki tor, metalowy uchwyt ── */
+
+.nh-slider {
+  --v: 0.5;
+  position: relative;
+  flex: none;
+  width: clamp(140px, 13vw, 196px);
+  height: 28px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nh-slider > * {
+  position: absolute;
+  top: 50%;
+  pointer-events: none;
+}
+
+.nh-slider__track {
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.nh-slider__fill {
+  left: 0;
+  width: calc(var(--v) * 100%);
+  height: 1px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.55));
+  transition: background 0.4s;
+}
+
+.nh-slider__thumb {
+  left: calc(var(--v) * 100%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbfbfb, #b9b9bd 45%, #66666a 100%);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.6), 0 0 0 0.5px rgb(255 255 255 / 0.25);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.nh-slider:hover .nh-slider__thumb,
+.nh-slider.is-dragging .nh-slider__thumb {
+  transform: scale(1.2);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.6), 0 0 8px rgb(255 255 255 / 0.25);
+}
+
+/* ── Głośnik: włącza i wstrzymuje muzykę ── */
+
+.nh-play {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nh-play:hover { color: #fff; }
+.nh-play .nh-ico { opacity: 1; }
+.nh-play__wave { opacity: 0.3; transition: opacity 0.4s; }
+
+.nh-group.is-playing .nh-play { color: #ffd3ac; }
+.nh-group.is-playing .nh-play__wave { opacity: 1; }
+.nh-group.is-playing .nh-slider__fill { background: linear-gradient(90deg, rgb(255 190 140 / 0.2), rgb(255 205 160 / 0.85)); }
+.nh-group.is-unavailable .nh-play { cursor: not-allowed; opacity: 0.45; }
+
+.nh-dial:focus-visible,
+.nh-slider:focus-visible,
+.nh-play:focus-visible {
+  outline: 1.5px solid rgb(255 255 255 / 0.8);
+  outline-offset: 6px;
+  border-radius: 999px;
+}
+
+/* ── Tablet ────────────────────────────────────────── */
+
+@media (max-width: 1099px) {
+  .nh {
+    --k: clamp(112px, min(15vw, 19svh), 136px);
+    --w: min(78vw, calc((100svh - var(--nh-offset, 0px) - var(--k) * 1.6 - 88px) * 1.8));
+    --tilt: -13deg;
+    --tilt-shift: -0.03;
+  }
+}
+
+/* ── Mobile: grupy jedna pod drugą, w zasięgu kciuka ── */
+
+@media (max-width: 767px) {
+  .nh {
+    --k: min(27vw, 118px);
+    --w: 90vw;
+    --tilt: -7deg;
+    --tilt-shift: -0.012;
+    --radius: 10px;
+    padding-block: 32px 24px;
+  }
+
+  .nh-control {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .nh-sep { display: none; }
+  .nh-group__label { width: 64px; }
+  .nh-dial { margin-left: 0; }
+  .nh-counter { margin-left: auto; }
+  .nh-slider { flex: 1; width: auto; }
+}
+
+/* ── Telefon w poziomie: panel i pasek sterowania obok siebie ── */
+
+@media (max-width: 950px) and (max-height: 500px) {
+  .nh {
+    --k: min(30svh, 104px);
+    --w: min(46vw, calc((100svh - 40px) * 1.8));
+    --tilt: -7deg;
+    --tilt-shift: -0.012;
+    --radius: 10px;
+    flex-direction: row;
+    gap: 7vw;
+    padding: 20px 4vw;
+  }
+
+  .nh-control {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: auto;
+    margin: 0;
+  }
+
+  .nh-sep { display: none; }
+  .nh-group__label { width: 64px; }
+  .nh-dial { --size: 48px; margin-left: 0; }
+  .nh-counter { margin-left: auto; }
+  .nh-slider { flex: 1; width: auto; }
+}
+
+/* ── Ograniczony ruch: przenikanie zamiast obrotu ──── */
+
+.nh--reduced .nh-prism {
+  transform: none !important;
+  transform-style: flat;
+}
+
+.nh--reduced .nh-face {
+  transform: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.nh--reduced .nh-face.is-active { opacity: 1; }
+
+.nh--reduced .nh-face__dim { display: none; }

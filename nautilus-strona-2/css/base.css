@@ -1,0 +1,102 @@
+/* ==========================================================
+   NAUTILUS — style bazowe całej strony
+   Zmienne (kolory, typografia, siatka), reset, klasy pomocnicze.
+   Wersja desktop, projekt 1440 px.
+   ========================================================== */
+
+:root {
+  /* Kolory z projektu Figma */
+  --c-black: #000;
+  --c-ink: #121110;          /* najciemniejsze tło */
+  --c-graphite: #1c1a18;
+  --c-graphite-2: #27241f;
+  --c-cream: #eceae6;        /* jasne tło sekcji */
+  --c-cream-2: #f2f2f2;
+  --c-white: #fff;
+  --c-text-light: #e6e0d8;   /* tekst na ciemnym tle */
+  --c-text-dark: #1c1a18;    /* tekst na jasnym tle */
+  --c-muted: #8f8981;
+  --c-gold: #d6b27a;         /* akcent: linie, fokus, daty */
+
+  /* Typografia */
+  --f-head: Montserrat, sans-serif;                          /* pogrubione nagłówki */
+  --f-body: "DM Sans", ui-sans-serif, system-ui, sans-serif; /* tekst, menu, przyciski */
+
+  /* Siatka */
+  --page: 1440px;            /* szerokość projektu */
+  --gutter: 48px;            /* margines boczny */
+  --content: calc(var(--page) - 2 * var(--gutter)); /* 1344 px */
+
+  /* Wysokość nagłówka strony (pasek górny + menu). Hero odejmuje ją od
+     wysokości okna. Właściwą wartość ustawia css/header.css. */
+  --nh-offset: 0px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--c-ink);
+  color: var(--c-text-light);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+/* Ukrywa tekst wizualnie, zostawia go dla czytników ekranu */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ==========================================================
+   Podświetlana linia między sekcjami
+   Użycie: <div class="sx-glow" aria-hidden="true"></div> między sekcjami.
+   Element ma zerową wysokość, więc nie zmienia układu ani wymiarów sekcji.
+   Kolor i rozkład jasności z projektu PDF (granica hero / marki).
+   ========================================================== */
+.sx-glow {
+  position: relative;
+  z-index: 2;
+  height: 0;
+  pointer-events: none;
+}
+/* Linia 1 px: najjaśniejsza w środku, gaśnie ku krawędziom */
+.sx-glow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgb(202 143 73 / 0) 0%,
+    rgb(202 143 73 / 0.22) 7%,
+    rgb(202 143 73 / 0.55) 24%,
+    rgb(214 158 92 / 1) 50%,
+    rgb(202 143 73 / 0.55) 76%,
+    rgb(202 143 73 / 0.22) 93%,
+    rgb(202 143 73 / 0) 100%);
+}
+/* Miękka poświata wokół linii */
+.sx-glow::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -7px;
+  height: 13px;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(202 143 73 / 0.32), rgb(202 143 73 / 0) 72%);
+  filter: blur(3px);
+}

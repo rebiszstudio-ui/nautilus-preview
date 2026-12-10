@@ -1,0 +1,259 @@
+/* ==========================================================
+   SEKCJA: Polecamy — slajdy przełączane pokrętłem
+   Projekt: links/section_polecamy.pdf — 1440 × 600 px.
+   Zdjęcie 0–664 px, ciemny panel z treścią od 664 px.
+   Pokrętło (140 px, środek 1268 / 138) zmienia slajdy.
+   Klasy mają prefiks pc- (polecamy).
+   ========================================================== */
+
+.pc {
+  position: relative;
+  overflow: hidden;
+  background: #181615;
+  color: #e6e0d8;
+  font-family: var(--f-body);
+}
+
+/* Slajdy leżą jeden na drugim w tej samej komórce siatki,
+   więc sekcja ma wysokość najwyższego slajdu. */
+.pc__slides { display: grid; }
+
+.pc-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 50% 50%;       /* równe połowy — jak w sekcji dealerów */
+  height: 600px;
+  background: #181615;
+  visibility: hidden;
+}
+.pc-slide.is-active,
+.pc-slide.is-leaving { visibility: visible; }
+.pc-slide.is-active { z-index: 2; }
+.pc-slide.is-leaving { z-index: 1; }
+
+/* ---------- Zdjęcie ----------
+   Kadr dopasowany do PDF: zdjęcie w skali 134,16% szerokości panelu,
+   przesunięte o −113 / −110 px (przy 664 px). Margines w % liczy się
+   od szerokości, więc kadr skaluje się proporcjonalnie. */
+.pc__media {
+  position: relative;
+  overflow: hidden;
+  background: #0b0a09;
+}
+.pc__media img {
+  position: absolute;
+  top: 0;
+  left: -17.02%;
+  width: 134.16%;
+  max-width: none;
+  height: auto;
+  margin-top: -16.52%;
+  transform-origin: 52% 62%;
+  transition: transform 1.6s cubic-bezier(.2,.7,.2,1);
+}
+.pc:hover .pc-slide.is-active .pc__media img { transform: scale(1.025); }
+
+/* Slajd bez własnego kadru — zdjęcie wypełnia panel */
+.pc__media--cover img {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin-top: 0;
+  object-fit: cover;
+}
+
+/* Zaślepka do czasu dodania zdjęcia */
+.pc__media--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #24211f 0%, #151312 100%);
+  color: #6f6861;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+/* ---------- Treść ---------- */
+.pc__body {
+  position: relative;
+  padding: 130px 56px 0;
+}
+
+.pc__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid #605f5e;
+  border-radius: 1px;
+  color: #ece6de;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+.pc__title {
+  margin: 11px 0 0;
+  font-size: 42px;           /* rozmiary fontów odczytane z PDF */
+  line-height: 48px;
+  letter-spacing: -0.01em;
+  color: #e3dbd1;
+}
+.pc__title span { display: block; }
+.pc__title-light { font-family: var(--f-body); font-weight: 300; }
+.pc__title-bold { font-family: var(--f-head); font-weight: 700; }
+
+.pc__text {
+  max-width: 470px;
+  margin: 29px 0 0;
+  font-size: 16px;
+  line-height: 27.4px;
+  color: #b6aea4;
+}
+
+.pc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 23px;
+}
+
+.pc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 47px;
+  padding: 0 25px;
+  border: 1px solid #626362;
+  border-radius: 4px;
+  background: transparent;
+  color: #f0ebe5;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.pc-btn:hover { border-color: #8d8c8a; background: rgb(255 255 255 / 0.04); }
+
+/* Przycisk wypełniony — grafitowe szkło z jaśniejszą górną krawędzią */
+.pc-btn--fill {
+  border-color: #717170;
+  background: linear-gradient(180deg, #32322e 0%, #373735 50%, #3d3e3d 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 6px 18px rgb(0 0 0 / 0.35);
+}
+.pc-btn--fill:hover {
+  border-color: #8d8c8a;
+  background: linear-gradient(180deg, #3a3a36 0%, #40403d 50%, #464745 100%);
+}
+
+/* ==========================================================
+   POKRĘTŁO — ten sam wygląd co pokrętło sceny w hero:
+   pierścień cienkich kresek i pomarańczowa wskazówka.
+   Środek w tym samym miejscu co w projekcie (1268 / 138 px przy 1440 px).
+   ========================================================== */
+.pc-knob {
+  --size: 76px;
+  --cx: 172px;                        /* środek: odległość od prawej krawędzi */
+  --cy: 138px;                        /* środek: odległość od góry */
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--cy) - var(--size) / 2);
+  right: calc(var(--cx) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Większe pole chwytu niż widoczny pierścień */
+.pc-knob::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+}
+.pc-knob.is-dragging { cursor: grabbing; }
+.pc-knob > * { position: absolute; pointer-events: none; }
+
+.pc-knob__scale { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pc-tick {
+  stroke: rgb(222 224 228);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.26;
+  transition: opacity .5s ease;
+}
+.pc-tick--major { opacity: 0.42; }
+.pc-tick--on { opacity: 0.8; }
+
+.pc-knob__pointer {
+  inset: 0;
+  transform: rotate(var(--angle, 0deg));
+  will-change: transform;
+}
+.pc-knob__pointer i {
+  position: absolute;
+  top: -6%;
+  left: 50%;
+  width: 2px;
+  height: 30%;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: linear-gradient(#f6a35a, #d8692b);
+  box-shadow: 0 0 6px rgb(243 140 70 / 0.7);
+}
+/* Dociąganie do pozycji po puszczeniu i przy zmianie klawiaturą */
+.pc-knob.is-snapping .pc-knob__pointer { transition: transform .9s cubic-bezier(.22,.8,.24,1); }
+
+.pc-knob:focus-visible { outline: 1.5px solid rgb(255 255 255 / 0.8); outline-offset: 8px; }
+
+/* Fokus z klawiatury */
+.pc a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+/* ==========================================================
+   Tablet: dwie kolumny, wysokość według treści, mniejsze pokrętło
+   ========================================================== */
+@media (max-width: 1099px) {
+  .pc-slide { height: auto; min-height: 520px; }
+  .pc__body { padding: 148px 40px 72px; }
+  .pc__title { font-size: 38px; line-height: 44px; }
+  .pc__text { font-size: 15px; line-height: 26px; }
+  .pc-knob { --size: 68px; --cx: 84px; --cy: 82px; }
+  /* Panel wyższy niż kadr z projektu — zdjęcie wypełnia go, wzmacniacz w centrum */
+  .pc__media img {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin-top: 0;
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+}
+
+/* ==========================================================
+   Telefon: zdjęcie nad treścią, w proporcjach z projektu;
+   pokrętło obok nagłówka
+   ========================================================== */
+@media (max-width: 767px) {
+  .pc-slide { grid-template-columns: 1fr; min-height: 0; }
+  .pc__media { aspect-ratio: 664 / 600; }
+  /* Proporcje jak w projekcie, więc wraca dokładny kadr z PDF */
+  .pc__media img {
+    left: -17.02%;
+    width: 134.16%;
+    height: auto;
+    margin-top: -16.52%;
+    object-fit: initial;
+  }
+  .pc__media--cover img { left: 0; width: 100%; height: 100%; margin-top: 0; object-fit: cover; }
+  .pc__body { padding: 40px 16px 52px; }
+  .pc__title { font-size: 30px; line-height: 36px; padding-right: 96px; }
+  .pc__text { margin-top: 22px; }
+  .pc-btn { flex: 1 1 auto; }
+  .pc-knob { --size: 56px; --cx: 50px; --cy: 0px; top: calc(100vw * 600 / 664 + 40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc *, .pc *::before, .pc *::after { transition: none !important; }
+}
