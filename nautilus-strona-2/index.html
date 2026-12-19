@@ -14,20 +14,22 @@
 
 <link rel="preload" href="assets/hero/optimized/hero-01.webp" as="image" type="image/webp">
 
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/hero.css">
-<link rel="stylesheet" href="css/brands.css">
-<link rel="stylesheet" href="css/news.css">
-<link rel="stylesheet" href="css/featured.css">
-<link rel="stylesheet" href="css/dealers.css">
-<link rel="stylesheet" href="css/projects.css">
-<link rel="stylesheet" href="css/pricing.css">
-<link rel="stylesheet" href="css/newsletter.css">
-<link rel="stylesheet" href="css/events.css">
-<link rel="stylesheet" href="css/footer.css">
-<link rel="stylesheet" href="css/footer-equalizer.css">
-<link rel="stylesheet" href="css/header.css">
-<link rel="stylesheet" href="css/reveal.css">
+<link rel="stylesheet" href="css/base.css?v=20261219-1345">
+<link rel="stylesheet" href="css/hero.css?v=20261219-1345">
+<link rel="stylesheet" href="css/brands.css?v=20261219-1345">
+<link rel="stylesheet" href="css/news.css?v=20261219-1345">
+<link rel="stylesheet" href="css/featured.css?v=20261219-1345">
+<link rel="stylesheet" href="css/dealers.css?v=20261219-1345">
+<link rel="stylesheet" href="css/projects.css?v=20261219-1345">
+<link rel="stylesheet" href="css/pricing.css?v=20261219-1345">
+<link rel="stylesheet" href="css/newsletter.css?v=20261219-1345">
+<link rel="stylesheet" href="css/events.css?v=20261219-1345">
+<link rel="stylesheet" href="css/footer.css?v=20261219-1345">
+<link rel="stylesheet" href="css/footer-equalizer.css?v=20261219-1345">
+<link rel="stylesheet" href="css/header.css?v=20261219-1345">
+<link rel="stylesheet" href="css/reveal.css?v=20261219-1345">
+<link rel="stylesheet" href="css/mobile.css?v=20261219-1345">
+<link rel="stylesheet" href="css/buttons.css?v=20261219-1345">
 </head>
 <body>
 
@@ -39,11 +41,7 @@
       <li class="sh-info__item"><time class="sh-info__time"></time></li>
       <li class="sh-info__item sh-info__item--weather" hidden>Kraków&nbsp;<span class="sh-info__temp"></span></li>
     </ul>
-    <nav class="sh-utils" aria-label="Linki pomocnicze">
-      <a class="sh-utils__link" href="#">Kontakt</a>
-      <a class="sh-utils__link" href="#">Do pobrania</a>
-      <a class="sh-panel" href="#">Panel dealera</a>
-    </nav>
+    <span class="sh-year">2026</span>
   </div>
 
   <div class="sh-nav">
@@ -67,16 +65,19 @@
     <nav class="sh-menu-wrap" aria-label="Menu główne">
       <ul class="sh-menu">
         <li><a class="sh-menu__link" href="#brands">Marki</a></li>
-        <li><a class="sh-menu__link" href="#aktualnosci">Aktualności</a></li>
-        <li><a class="sh-menu__link" href="#dealerzy">Dealerzy</a></li>
+        <li><a class="sh-menu__link" href="#cennik">Cenniki</a></li>
+        <li><a class="sh-menu__link" href="#aktualnosci">Wiedza i aktualności</a></li>
         <li><a class="sh-menu__link" href="#realizacje">Inspiracje</a></li>
-        <li><a class="sh-menu__link" href="#wydarzenia">Wydarzenia</a></li>
-        <li><a class="sh-menu__link" href="#cennik">Cennik</a></li>
+        <li><a class="sh-menu__link" href="#dealerzy">Gdzie kupić</a></li>
         <li><a class="sh-menu__link" href="#">O nas</a></li>
       </ul>
     </nav>
 
-    <a class="sh-cta" href="#dealerzy">Znajdź dealera</a>
+    <!-- Przyciski w menu: Współpraca (docelowy adres podmień w href) i Znajdź dealera -->
+    <div class="sh-ctas">
+      <a class="sh-cta" href="#">Współpraca</a>
+      <a class="sh-cta" href="#dealerzy">Znajdź dealera</a>
+    </div>
 
     <button class="sh-burger" type="button" aria-expanded="false" aria-controls="sh-drawer" aria-label="Otwórz menu">
       <span></span><span></span><span></span>
@@ -88,15 +89,17 @@
     <nav aria-label="Menu główne (mobilne)">
       <ul class="sh-drawer__menu">
         <li><a href="#brands">Marki</a></li>
-        <li><a href="#aktualnosci">Aktualności</a></li>
-        <li><a href="#dealerzy">Dealerzy</a></li>
+        <li><a href="#cennik">Cenniki</a></li>
+        <li><a href="#aktualnosci">Wiedza i aktualności</a></li>
         <li><a href="#realizacje">Inspiracje</a></li>
-        <li><a href="#wydarzenia">Wydarzenia</a></li>
-        <li><a href="#cennik">Cennik</a></li>
+        <li><a href="#dealerzy">Gdzie kupić</a></li>
         <li><a href="#">O nas</a></li>
       </ul>
     </nav>
-    <a class="sh-cta" href="#dealerzy">Znajdź dealera</a>
+    <div class="sh-ctas">
+      <a class="sh-cta" href="#">Współpraca</a>
+      <a class="sh-cta" href="#dealerzy">Znajdź dealera</a>
+    </div>
     <div class="sh-drawer__utils">
       <a href="#">Kontakt</a>
       <a href="#">Do pobrania</a>
@@ -127,11 +130,13 @@
     </div>
   </div>
 
+  <!-- Podpis pod panelem: marka i model aktualnego zdjęcia (jak w wersji mobile). Uzupełnia js/hero.js -->
+  <p class="nh-caption" aria-hidden="true">
+    <strong class="nh-caption__brand"></strong>
+    <span class="nh-caption__model"></span>
+  </p>
+
   <div class="nh-control">
-    <p class="nh-caption" aria-hidden="true">
-      <strong class="nh-caption__brand"></strong>
-      <span class="nh-caption__model"></span>
-    </p>
 
     <div class="nh-group nh-group--scene">
       <svg class="nh-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 3.5 8.8 12 13l8.5-4.2z"/><path d="m3.5 12.6 8.5 4.2 8.5-4.2"/><path d="m3.5 16.4 8.5 4.2 8.5-4.2"/></svg>
@@ -169,12 +174,12 @@
       <span class="brands__title-light">Poznaj marki, które</span>
       <span class="brands__title-bold">reprezentujemy w Polsce.</span>
     </h2>
-    <a class="brands__cta" href="#">Wszystkie marki</a>
+    <a class="brands__cta" href="#brands-grid" id="brands-all">Wszystkie marki</a>
   </div>
 
   <div class="finder" id="finder">
     <label for="brand-search" class="sr-only">Znajdź markę</label>
-    <svg class="finder__icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8f8981" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
+    <svg class="finder__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8f8981" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
     <input id="brand-search" class="finder__input" type="search" autocomplete="off" placeholder="Znajdź markę">
     <button type="button" class="finder__chev" id="finder-chev" aria-label="Pokaż listę marek" aria-haspopup="true" aria-expanded="false" aria-controls="brand-list">
       <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#b9b1a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
@@ -184,6 +189,10 @@
 
   <div class="brands__grid" id="brands-grid"></div>
   <p class="brands__empty" id="brands-empty" hidden></p>
+  <!-- Na starcie 3 rzędy kafelków; przycisk rozwija pełną listę (js/brands.js) -->
+  <div class="brands__more" id="brands-more" hidden>
+    <button type="button" class="brands__cta brands__toggle" id="brands-toggle" aria-controls="brands-grid" aria-expanded="false">Pokaż wszystkie marki</button>
+  </div>
 
   <div class="bw" aria-hidden="true"><img src="assets/footer/footer-wave.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
   <div class="spot" id="spot" aria-hidden="true"></div>
@@ -193,17 +202,18 @@
 <section class="nw" id="aktualnosci" aria-labelledby="nw-title">
   <div class="nw__head">
     <h2 class="nw__title" id="nw-title">
-      <span class="nw__title-light">Aktualności, testy, recenzje,</span>
+      <span class="nw__title-light">Premiery, testy,</span>
       <span class="nw__title-bold">nagrody i&nbsp;wydarzenia.</span>
     </h2>
-    <a class="nw-btn" href="#">Wszystkie aktualności</a>
   </div>
 
   <div class="nw__bar">
-    <ul class="nw__filters" aria-label="Działy aktualności">
-      <li><button class="nw-chip" type="button" data-col="nowosci" aria-pressed="true">Nowości</button></li>
+    <ul class="nw__filters" aria-label="Kategorie wpisów">
+      <li><button class="nw-chip" type="button" data-col="all" aria-pressed="true">Wszystkie</button></li>
+      <li><button class="nw-chip" type="button" data-col="nowosci" aria-pressed="false">Nowości</button></li>
       <li><button class="nw-chip" type="button" data-col="testy" aria-pressed="false">Testy / Recenzje</button></li>
       <li><button class="nw-chip" type="button" data-col="nagrody" aria-pressed="false">Nagrody</button></li>
+      <li><button class="nw-chip" type="button" data-col="wydarzenia" aria-pressed="false">Wydarzenia</button></li>
       <li><button class="nw-chip" type="button" data-col="informacje" aria-pressed="false">Informacje</button></li>
     </ul>
     <div class="nw-toggle" role="group" aria-label="Widok aktualności">
@@ -214,7 +224,7 @@
 
   <!-- Galeria 3D: wpisy i działy w js/news.js (tablice SECTIONS i NEWS) -->
   <div class="nw-gallery">
-    <div class="nw-stage" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Galeria aktualności. Strzałki przechodzą między wpisami, Enter otwiera wpis. Pełna lista w widoku Lista.">
+    <div class="nw-stage" tabindex="0" role="region" aria-roledescription="galeria" aria-label="Galeria: cztery najnowsze wpisy z wybranej kategorii. Strzałki przechodzą między wpisami, Enter otwiera wpis. Pełny spis w widoku Lista.">
       <canvas class="nw-gl" aria-hidden="true"></canvas>
       <div class="nw-loader" aria-hidden="true"><span class="nw-mono">Otwieramy galerię…</span></div>
 
@@ -252,6 +262,10 @@
       </div>
       <button class="nw-modal__close nw-mono" type="button">Zamknij ✕</button>
     </div>
+  </div>
+  <!-- Pełny spis wybranej kategorii; widoczny po wybraniu kategorii innej niż „Wszystkie” (js/news.js, ALL_URL) -->
+  <div class="nw__foot">
+    <a class="nw-btn nw-more" href="#aktualnosci" hidden>Zobacz wszystkie</a>
   </div>
   <p class="nw__note">Wpisy przykładowe — tytuły, opisy i zdjęcia podmień w tablicy NEWS w pliku js/news.js.</p>
 </section>
@@ -327,18 +341,21 @@
 <!-- ============ 5. ZNAJDŹ DEALERA ============
      Marki i salony: js/dealers-data.js -->
 <section class="dl" id="dealerzy" aria-labelledby="dl-title">
-  <!-- Ekran powitalny: po kliknięciu „Znajdź dealera” (js/dealers.js) zjeżdża i odsłania mapę -->
+  <!-- Ekran powitalny w układzie karty newslettera: „Znajdź dealera” (js/dealers.js) odsłania wyszukiwarkę i mapę -->
   <div class="dl-intro">
-    <div class="dl-intro__panel">
-      <h2 class="dl__title dl-intro__title" id="dl-intro-title">
-        <span class="dl__title-light">Skontaktuj się z&nbsp;nami</span>
-        <span class="dl__title-bold">pomożemy Ci wybrać sprzęt</span>
-      </h2>
-      <p class="dl__lead">Wybierz markę, której chcesz posłuchać. Pokażemy salony, które mają ją w&nbsp;ofercie - kontakt prowadzimy w&nbsp;ramach serwisu.</p>
-      <button class="dl-intro__btn" type="button" aria-controls="dl-finder">Znajdź dealera</button>
-    </div>
-    <div class="dl-intro__media">
-      <img src="assets/realizacje/loft.jpg" alt="Mężczyzna na kanapie w salonie przed telewizorem, obok kolumny podłogowe i centralna" width="1000" height="750" loading="lazy" decoding="async">
+    <div class="nl__card dl-intro__card">
+      <div class="nl__text">
+        <h2 class="nl__title dl-intro__title" id="dl-intro-title">
+          <span class="nl__title-light">Skontaktuj się z&nbsp;nami</span>
+          <span class="nl__title-bold">pomożemy Ci wybrać sprzęt</span>
+        </h2>
+        <p class="nl__lead">Wybierz markę, której chcesz posłuchać. Pokażemy salony, które mają ją w&nbsp;ofercie - kontakt prowadzimy w&nbsp;ramach serwisu.</p>
+      </div>
+      <div class="dl-intro__actions">
+        <a class="dl-intro__btn dl-intro__btn--fill" href="mailto:dystrybucja@nautilus.net.pl">Skontaktuj się z&nbsp;nami</a>
+        <button class="dl-intro__btn dl-intro__btn--finder" type="button" aria-controls="dl-finder">Znajdź dealera</button>
+        <p class="nl__note">pon.–pt., 9:00–17:00 · <a href="tel:+48126557543">+48 12 655 75 43</a></p>
+      </div>
     </div>
   </div>
 
@@ -351,7 +368,7 @@
 
     <div class="dl-search">
       <label for="dl-input" class="sr-only">Znajdź dealera — wpisz markę lub miasto</label>
-      <svg class="dl-search__icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#686460" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
+      <svg class="dl-search__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#686460" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
       <input id="dl-input" class="dl-search__input" type="search" autocomplete="off" placeholder="Znajdź dealera">
       <button type="button" class="dl-search__chev" aria-label="Pokaż listę marek" aria-haspopup="true" aria-expanded="false" aria-controls="dl-list">
         <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#686460" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
@@ -380,8 +397,7 @@
   <div class="rz__head">
     <div>
       <h2 class="rz__title" id="rz-title">
-        <span class="rz__title-light">Doskonałe brzmienie.</span>
-        <span class="rz__title-bold">Prawdziwe realizacje.</span>
+        <span class="rz__title-bold">Realizacje</span>
       </h2>
       <p class="rz__lead">Każda przestrzeń wymaga indywidualnego podejścia. Prezentujemy wybrane realizacje Nautilus oraz instalacje naszych dealerów – od systemów stereo po zaawansowane konfiguracje kina domowego.</p>
     </div>
@@ -554,25 +570,18 @@
       <text font-family="Inter, sans-serif" font-size="69.41" textLength="872" lengthAdjust="spacingAndGlyphs" transform="translate(254.16 363.9)"><tspan x="0" y="0">MUZYKA W TWOIM DOMU</tspan></text>
     </svg>
       </a>
-      <address class="ft__company">
-        Nautilus Dystrybucja Sp. z o.o.<br>
-        ul. Malborska 24 12, 30-646 Kraków<br>
-        NIP 679-314-34-17
-      </address>
-      <ul class="ft__social" aria-label="Nautilus w mediach społecznościowych">
-        <li><a class="ft-social" href="#" aria-label="Facebook">FB</a></li>
-        <li><a class="ft-social" href="#" aria-label="Instagram">IG</a></li>
-        <li><a class="ft-social" href="#" aria-label="YouTube">YT</a></li>
-      </ul>
     </div>
 
     <nav class="ft__col" aria-label="Serwis">
       <h2 class="ft__heading">Serwis</h2>
       <ul class="ft__links">
         <li><a href="#brands">Marki</a></li>
-        <li><a href="#aktualnosci">Aktualności</a></li>
-        <li><a href="#realizacje">Inspiracje / realizacje</a></li>
-        <li><a href="#wydarzenia">Wydarzenia</a></li>
+        <li><a href="#cennik">Cenniki</a></li>
+        <li><a href="#aktualnosci">Wiedza i aktualności</a></li>
+        <li><a href="#realizacje">Inspiracje</a></li>
+        <li><a href="#">Współpraca</a></li>
+        <li><a href="#dealerzy">Gdzie kupić</a></li>
+        <li><a href="#">O nas</a></li>
       </ul>
     </nav>
 
@@ -581,20 +590,25 @@
       <ul class="ft__links">
         <li><a href="#dealerzy">Znajdź dealera</a></li>
         <li><a href="#dealerzy">Lista dealerów</a></li>
-        <li><a href="#">Do pobrania</a></li>
-        <li><a href="#">Serwis</a></li>
       </ul>
     </nav>
 
-    <nav class="ft__col" aria-label="Kontakt">
+    <div class="ft__col ft__col--contact">
       <h2 class="ft__heading">Kontakt</h2>
-      <ul class="ft__links">
-        <li><a href="mailto:sklep@nautilus.net.pl">sklep@nautilus.net.pl</a></li>
-        <li><a href="tel:+48000000000">+48 00 000 00 00</a></li>
-        <li><a href="#">Kariera</a></li>
-        <li><a href="#">Panel dealera</a></li>
-      </ul>
-    </nav>
+      <address class="ft__company">
+        Nautilus Dystrybucja Sp. z o.o.<br>
+        ul. Malborska 24 12, 30-646 Kraków<br>
+        NIP 679-314-34-17
+      </address>
+      <p class="ft__hours">
+        <span class="ft__hours-label">Zapraszamy do kontaktu</span>
+        pon.–pt., 9:00–17:00
+      </p>
+      <p class="ft__contact">
+        <a href="mailto:dystrybucja@nautilus.net.pl">dystrybucja@nautilus.net.pl</a><br>
+        <a href="tel:+48126557543">+48 12 655 75 43</a>
+      </p>
+    </div>
   </div>
 
   <div class="ft__bottom">
@@ -607,16 +621,17 @@
   </div>
 </footer>
 
-<script src="js/header.js"></script>
-<script src="js/hero-config.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/brands.js"></script>
-<script src="js/news.js"></script>
-<script src="js/featured.js"></script>
-<script src="js/dealers-data.js"></script>
-<script src="js/dealers.js"></script>
-<script src="js/pricing.js"></script>
-<script src="js/newsletter.js"></script>
-<script src="js/reveal.js"></script>
+<script src="js/header.js?v=20261219-1345"></script>
+<script src="js/hero-config.js?v=20261219-1345"></script>
+<script src="js/hero.js?v=20261219-1345"></script>
+<script src="js/brands.js?v=20261219-1345"></script>
+<script src="js/mobile.js?v=20261219-1345"></script>
+<script src="js/news.js?v=20261219-1345"></script>
+<script src="js/featured.js?v=20261219-1345"></script>
+<script src="js/dealers-data.js?v=20261219-1345"></script>
+<script src="js/dealers.js?v=20261219-1345"></script>
+<script src="js/pricing.js?v=20261219-1345"></script>
+<script src="js/newsletter.js?v=20261219-1345"></script>
+<script src="js/reveal.js?v=20261219-1345"></script>
 </body>
 </html>
