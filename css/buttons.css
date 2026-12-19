@@ -1,0 +1,203 @@
+/* ==========================================================
+   JEDEN SYSTEM PRZYCISKÓW (desktop i telefon)
+   Aktywny  = złote wypełnienie: wybrany przycisk (działy, marki, przełączniki),
+              główny przycisk w parze (--fill) oraz każdy przycisk po najechaniu
+              lub stuknięciu.
+   Nieaktywny = złoty obrys na przezroczystym tle; tekst jasny na ciemnych
+              sekcjach, ciemny na jasnych.
+   Plik zmienia tylko kolory (tło, obrys, tekst, cień) — rozmiary zostają w sekcjach.
+   Wczytywany jako ostatni; przedrostek html podnosi wagę reguł ponad style sekcji.
+   ========================================================== */
+
+:root {
+  --btn-gold: linear-gradient(180deg, #e2c79a 0%, #c9a76f 55%, #a98654 100%);
+  --btn-gold-edge: #d6b27a;
+  --btn-gold-ink: #1a1714;
+  --btn-gold-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 18px rgb(214 178 122 / 0.18);
+  --btn-line-dark: rgb(214 178 122 / 0.6);    /* obrys na ciemnym tle */
+  --btn-line-light: #c4a26c;                  /* obrys na jasnym tle */
+}
+
+/* ---------- Nieaktywne: złoty obrys ---------- */
+
+/* Ciemne sekcje */
+html .brands__cta,
+html .tile__btn,
+html .nw-btn,
+html .nw-chip,
+html .nw-mbtn,
+html .nw-nav button,
+html .nw-m__arrow,
+html .nw-modal__foot button,
+html .nw-modal__close,
+html .pc-btn,
+html .cn-btn,
+html .ft-social,
+html .nhm__sound {
+  border: 1px solid var(--btn-line-dark);
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  color: #ece6de;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease, opacity .35s ease, transform .35s ease, clip-path .55s cubic-bezier(.2,.7,.2,1);
+}
+html .nw-modal__foot button,
+html .nw-modal__close,
+html .nw-nav button,
+html .nw-m__arrow { background: rgb(20 18 16 / 0.6); }   /* czytelne na zdjęciach i scenie 3D */
+
+/* Jasne sekcje (także menu górne nad jasną sekcją i otwarte menu mobilne) */
+html .sh-cta,
+html .dl-intro__btn,
+html .dl-chip,
+html .rz-btn,
+html .ev-btn,
+html .nl__btn {
+  border: 1px solid var(--btn-line-light);
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  color: #332e2a;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease, opacity .35s ease, transform .35s ease;
+}
+html .dl-chip--more svg { stroke: currentColor; }
+
+/* Menu górne nad ciemną sekcją: jasny tekst */
+html .sh.is-on-dark:not(.is-open) .sh-cta {
+  border-color: var(--btn-line-dark);
+  background: rgb(26 23 20 / 0.55);       /* czytelny także nad jasnym fragmentem zdjęcia */
+  color: #ece6de;
+}
+html .sh.is-on-dark:not(.is-open) .sh-cta:hover,
+html .sh.is-on-dark:not(.is-open) .sh-cta:active {
+  border-color: var(--btn-gold-edge);
+  background: var(--btn-gold);
+  box-shadow: var(--btn-gold-shadow);
+  color: var(--btn-gold-ink);
+}
+
+/* ---------- Aktywne: złote wypełnienie ---------- */
+
+/* Wybrane i główne */
+html .nw-chip[aria-pressed="true"],
+html .dl-chip[aria-pressed="true"],
+html .nw-toggle button[aria-pressed="true"],
+html .pc-btn--fill,
+html .dl-intro__btn--fill,
+html .nw-mbtn--fill,
+html .nhm__sound.is-on,
+/* Najechanie kursorem, fokus z klawiatury i stuknięcie */
+html .sh-cta:hover, html .brands__cta:hover, html .tile__btn:hover, html .nw-btn:hover,
+html .nw-chip:hover, html .nw-mbtn:hover, html .nw-nav button:hover, html .nw-m__arrow:hover,
+html .nw-modal__foot button:hover, html .nw-modal__close:hover, html .pc-btn:hover,
+html .cn-btn:hover, html .ft-social:hover, html .nhm__sound:hover,
+html .dl-intro__btn:hover, html .dl-chip:hover, html .rz-btn:hover, html .ev-btn:hover, html .nl__btn:hover,
+html .sh-cta:active, html .brands__cta:active, html .tile__btn:active, html .nw-btn:active,
+html .nw-chip:active, html .nw-mbtn:active, html .nw-nav button:active, html .nw-m__arrow:active,
+html .nw-modal__foot button:active, html .nw-modal__close:active, html .pc-btn:active,
+html .cn-btn:active, html .ft-social:active, html .nhm__sound:active,
+html .dl-intro__btn:active, html .dl-chip:active, html .rz-btn:active, html .ev-btn:active, html .nl__btn:active {
+  border-color: var(--btn-gold-edge);
+  background: var(--btn-gold);
+  box-shadow: var(--btn-gold-shadow);
+  color: var(--btn-gold-ink);
+}
+
+/* Na dotyku „hover” zostaje po stuknięciu — tam złoto tylko dla wybranych, głównych i w chwili stuknięcia */
+@media (hover: none) {
+  html .brands__cta:hover:not(:active), html .tile__btn:hover:not(:active),
+  html .nw-btn:hover:not(:active), html .nw-chip:hover:not(:active):not([aria-pressed="true"]),
+  html .nw-mbtn:hover:not(:active):not(.nw-mbtn--fill), html .nw-nav button:hover:not(:active),
+  html .nw-m__arrow:hover:not(:active), html .nw-modal__foot button:hover:not(:active),
+  html .nw-modal__close:hover:not(:active), html .pc-btn:hover:not(:active):not(.pc-btn--fill),
+  html .cn-btn:hover:not(:active), html .ft-social:hover:not(:active), html .nhm__sound:hover:not(:active):not(.is-on) {
+    border-color: var(--btn-line-dark);
+    background: transparent;
+    box-shadow: none;
+    color: #ece6de;
+  }
+  html .nw-modal__foot button:hover:not(:active), html .nw-modal__close:hover:not(:active),
+  html .nw-nav button:hover:not(:active), html .nw-m__arrow:hover:not(:active) { background: rgb(20 18 16 / 0.6); }
+  html .sh-cta:hover:not(:active), html .dl-intro__btn:hover:not(:active):not(.dl-intro__btn--fill), html .dl-chip:hover:not(:active):not([aria-pressed="true"]),
+  html .rz-btn:hover:not(:active), html .ev-btn:hover:not(:active), html .nl__btn:hover:not(:active) {
+    border-color: var(--btn-line-light);
+    background: transparent;
+    box-shadow: none;
+    color: #332e2a;
+  }
+}
+
+/* „Znajdź dealera” na ciemnej karcie „Skontaktuj się z nami”: złoty obrys, jasny tekst */
+html .dl-intro__btn--finder:not(:hover):not(:active) { border-color: var(--btn-line-dark); color: #ece6de; }
+@media (hover: none) {
+  html .dl-intro__btn--finder:hover:not(:active) { border-color: var(--btn-line-dark); background: transparent; box-shadow: none; color: #ece6de; }
+}
+
+/* Wyłączone */
+html .nhm__sound:disabled,
+html .nl__btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Fokus z klawiatury: złota obwódka wokół przycisku */
+html .sh-cta:focus-visible, html .brands__cta:focus-visible, html .tile__btn:focus-visible, html .nw-btn:focus-visible,
+html .nw-chip:focus-visible, html .nw-mbtn:focus-visible, html .pc-btn:focus-visible, html .cn-btn:focus-visible,
+html .ft-social:focus-visible, html .nhm__sound:focus-visible, html .dl-intro__btn:focus-visible, html .dl-chip:focus-visible,
+html .rz-btn:focus-visible, html .ev-btn:focus-visible, html .nl__btn:focus-visible {
+  outline: 2px solid var(--btn-gold-edge);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .sh-cta, html .brands__cta, html .tile__btn, html .nw-btn, html .nw-chip, html .nw-mbtn, html .pc-btn,
+  html .cn-btn, html .ft-social, html .nhm__sound, html .dl-intro__btn, html .dl-chip, html .rz-btn, html .ev-btn,
+  html .nl__btn { transition: none; }
+}
+
+/* ==========================================================
+   ROZMIARY PRZYCISKÓW — jedno źródło prawdy (zmienne w base.css)
+   Wszystkie przyciski tekstowe: ta sama wysokość, zaokrąglenie i tekst.
+   ========================================================== */
+html .sh-cta,
+html .brands__cta,
+html .nw-btn,
+html .nw-chip,
+html .nw-mbtn,
+html .pc-btn,
+html .cn-btn,
+html .dl-intro__btn,
+html .dl-chip,
+html .rz-btn,
+html .ev-btn,
+html .nl__btn {
+  box-sizing: border-box;
+  height: var(--btn-h);
+  border-radius: var(--btn-r);
+  font-size: var(--btn-fs);
+  line-height: 1;
+}
+html .nl__input { height: var(--btn-h); border-radius: var(--btn-r); }
+
+/* Małe przyciski „Cennik” / „WWW” w kafelkach marek */
+html .tile__btn { height: var(--btn-h-sm); border-radius: var(--btn-r); font-size: var(--btn-fs); }
+
+/* Okrągłe przyciski ze strzałkami */
+html .nw-nav button,
+html .nw-m__arrow { width: var(--btn-icon); height: var(--btn-icon); }
+html .nw-modal__close,
+html .nw-modal__foot button { width: var(--btn-icon-sm); height: var(--btn-icon-sm); }
+
+/* Telefon: większy tekst w przyciskach (wygodniejszy dotyk, ta sama wysokość) */
+@media (max-width: 767px) {
+  html .sh-cta,
+  html .brands__cta,
+  html .nw-btn,
+  html .nw-chip,
+  html .nw-mbtn,
+  html .pc-btn,
+  html .cn-btn,
+  html .dl-intro__btn,
+  html .dl-chip,
+  html .rz-btn,
+  html .ev-btn,
+  html .nl__btn { font-size: var(--btn-fs-m); }
+  html .tile__btn { font-size: var(--btn-fs); }
+}

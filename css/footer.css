@@ -1,0 +1,149 @@
+/* ==========================================================
+   STOPKA — ciemna, z falą equalizera
+   Projekt: assets/design/Footer_equalizer.pdf — 1440 × 703 px.
+   Fonty z PDF: dane firmy 12,5, przyciski social i nagłówki 10,
+   linki 13, copyright i linki prawne 11,5 px.
+   Kolumny (od krawędzi treści): logo 0 / Serwis 430 / Dla klienta 751 / Kontakt 1071 px.
+   Klasy mają prefiks ft- (footer).
+   Fala, przyciemnienie i animacja: css/footer-equalizer.css
+   ========================================================== */
+
+.ft {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 64px max(var(--gutter), calc((100% - var(--content)) / 2)) 54px;
+  background: #040404;
+  color: #f7f6f3;
+  font-family: var(--f-body);
+}
+
+/* Treść nad falą i przyciemnieniem */
+.ft__top,
+.ft__bottom { position: relative; z-index: 2; }
+
+.ft__top {
+  display: grid;
+  grid-template-columns: minmax(0, 430fr) minmax(0, 321fr) minmax(0, 320fr) minmax(0, 273fr);
+  align-items: start;
+}
+
+/* ---------- Kolumna z logo ---------- */
+.ft__brand { padding-top: 6px; }
+.ft__logo { display: inline-block; line-height: 0; }   /* lewa krawędź logo = lewa krawędź tekstu */
+/* Litery logo jasne (wersja na ciemne tło); sygnet i belka zostają pomarańczowe */
+.ft__logo svg { display: block; width: 168px; height: auto; fill: #f7f6f3; }
+
+.ft__company {
+  margin: 16px 0 0;           /* pod nagłówkiem „Kontakt”, jak pierwsza linia linków */
+  font-size: 12px;
+  font-style: normal;
+  line-height: 22px;
+  color: #f7f6f3;
+}
+
+/* Godziny kontaktu pod adresem */
+.ft__hours {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 22px;
+  color: #f7f6f3;
+}
+.ft__contact {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 22px;
+}
+.ft__contact a { color: #f7f6f3; text-decoration: none; transition: color .25s ease; }
+.ft__contact a:hover { color: var(--c-gold); }
+
+.ft__hours-label {
+  display: block;
+  color: var(--c-gold);
+  font-family: var(--f-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* ---------- Kolumny linków ---------- */
+.ft__heading {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #b7a089;
+}
+.ft__links { margin: 10px 0 0; padding: 0; list-style: none; }
+.ft__links a {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 30px;
+  color: #f7f6f3;
+  text-decoration: none;
+  transition: color .25s ease, transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.ft__links a:hover { color: #fff; transform: translateX(4px); }
+.ft__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 6px;
+  height: 1px;
+  background: var(--c-gold);
+  transition: right .35s cubic-bezier(.2,.7,.2,1);
+}
+.ft__links a:hover::after { right: 0; }
+
+/* ---------- Dolny pasek ----------
+   Duży odstęp od góry robi miejsce na falę (366 px przy 1440 px). */
+.ft__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: clamp(220px, 25vw, 366px);
+  font-size: 12px;
+  line-height: 16px;
+  color: #f7f6f3;
+}
+.ft__copy { margin: 0; }
+.ft__legal { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.ft__legal a { color: #f2f2f2; text-decoration: none; transition: color .25s ease; }
+.ft__legal a:hover { color: var(--c-gold); }
+
+/* Fokus z klawiatury */
+.ft a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 4px; }
+
+/* ==========================================================
+   Tablet: logo nad kolumnami linków
+   ========================================================== */
+@media (max-width: 1099px) {
+  .ft { padding-top: 56px; }
+  .ft__top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+  .ft__brand { grid-column: 1 / -1; padding-top: 0; }
+}
+
+/* ==========================================================
+   Telefon
+   ========================================================== */
+@media (max-width: 767px) {
+  .ft { padding: 44px 16px 24px; }
+  .ft__top { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .ft__brand { display: block; }
+  .ft__logo { margin-left: 0; }
+  .ft__logo svg { width: 140px; }
+  .ft__col--contact { grid-column: 1 / -1; }
+  .ft__bottom { flex-direction: column; align-items: flex-start; margin-top: 62vw; }
+  .ft__legal { flex-wrap: wrap; gap: 8px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft *, .ft *::before, .ft *::after { transition: none !important; }
+}
