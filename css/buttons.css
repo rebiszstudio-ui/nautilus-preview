@@ -83,6 +83,7 @@ html .nw-chip[aria-pressed="true"],
 html .dl-chip[aria-pressed="true"],
 html .nw-toggle button[aria-pressed="true"],
 html .pc-btn--fill,
+html .cp__btn,
 html .dl-intro__btn--fill,
 html .nw-mbtn--fill,
 html .nhm__sound.is-on,
@@ -167,7 +168,8 @@ html .dl-intro__btn,
 html .dl-chip,
 html .rz-btn,
 html .ev-btn,
-html .nl__btn {
+html .nl__btn,
+html .cp__btn {
   box-sizing: border-box;
   height: var(--btn-h);
   border-radius: var(--btn-r);
@@ -198,6 +200,16 @@ html .nw-modal__foot button { width: var(--btn-icon-sm); height: var(--btn-icon-
   html .dl-chip,
   html .rz-btn,
   html .ev-btn,
-  html .nl__btn { font-size: var(--btn-fs-m); }
+  html .nl__btn,
+  html .cp__btn { font-size: var(--btn-fs-m); }
   html .tile__btn { font-size: var(--btn-fs); }
+}
+
+/* Bieżąca podstrona: przycisk w menu wypełniony złotem (np. „Współpraca” na wspolpraca.html) */
+html .sh .sh-cta[aria-current="page"],
+html .sh.is-on-dark:not(.is-open) .sh-cta[aria-current="page"] {
+  border-color: var(--btn-gold-edge);
+  background: var(--btn-gold);
+  box-shadow: var(--btn-gold-shadow);
+  color: var(--btn-gold-ink);
 }

@@ -57,6 +57,11 @@
     { sel: '#newsletter .nl__lead, #newsletter .nl__form', y: 24, delay: 240 },
 
     // Stopka
+    // Podstrona „Współpraca”
+    { sel: '.cp__title > span', y: 20 },
+    { sel: '.cp__text, .cp__btn', y: 24 },
+    { sel: '.cp__media, .cp-zoom', y: 28 },
+
     { sel: '.ft__brand, .ft__col', y: 24 },
     // Dolny pasek leży przy samym końcu strony — bez ujemnego marginesu,
     // inaczej nigdy nie wszedłby w obszar obserwacji i zostałby niewidoczny

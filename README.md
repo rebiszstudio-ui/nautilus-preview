@@ -104,3 +104,14 @@ Zmienne w `css/base.css` (`:root`):
 - `--btn-r` 4 px — zaokrąglenie; `--btn-fs` i `--btn-fs-m` 14 px — tekst w przyciskach (desktop i telefon)
 Rozmiary przycisków ustawia jedno miejsce: koniec `css/buttons.css`.
 Wszystkie wartości w px są całkowite i parzyste (poza liniami 1 px i progami `@media`).
+
+## Podstrona „Współpraca” (wspolpraca.html)
+- Prowadzą do niej: przycisk „Współpraca” w menu (desktop i telefon) oraz link w stopce.
+- Hero: ta sama bryła 3D co na stronie głównej, ze zdjęciami Architekt / Muzyk / Projektant —
+  konfiguracja w `js/wspolpraca-config.js` (zdjęcia w `assets/hero/optimized/`).
+  Bryła ma 6 ścian, więc 3 zdjęcia powtarzają się; licznik i karuzela na telefonie pokazują 3.
+- Treść: 3 bloki tekst + zdjęcie (`css/coop.css`, zdjęcia w `assets/wspolpraca/`),
+  przyciski „Skontaktuj się z nami” otwierają e-mail na dystrybucja@nautilus.net.pl.
+- Zdjęcia są przechylone i prostują się po najechaniu; suwak z lupkami −/+ (js/coop.js,
+  MIN_ZOOM / MAX_ZOOM / START) — zdjęcie startuje na 115%, zakres 100–130%; kadr jest zawsze wypełniony.
+  Lupki −/+ po bokach suwaka są przyciskami: zmieniają powiększenie o 5 punktów procentowych.

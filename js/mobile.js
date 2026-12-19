@@ -52,6 +52,8 @@
      ========================================================== */
   var hero = document.querySelector('[data-nh-hero]');
   var gallery = window.NAUTILUS_HERO_GALLERY || [];
+  // Powtórzone zdjęcia (pełna bryła 3D na desktopie) — karuzela pokazuje każde raz
+  if (window.NAUTILUS_HERO_UNIQUE) gallery = gallery.slice(0, window.NAUTILUS_HERO_UNIQUE);
   var settings = window.NAUTILUS_HERO_SETTINGS || {};
   if (hero && gallery.length) {
     var DUR = 5600;                      // czas jednego zdjęcia (ms)

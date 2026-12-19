@@ -128,7 +128,7 @@
     }
     const files = gallery.map((item) => item.file);
     const repeated = files.filter((file, i) => files.indexOf(file) !== i);
-    if (repeated.length) console.warn(`Hero Banner: powtórzone pliki: ${repeated.join(', ')}`);
+    if (repeated.length && !window.NAUTILUS_HERO_UNIQUE) console.warn(`Hero Banner: powtórzone pliki: ${repeated.join(', ')}`);
   }
 
   function initHero(root) {
@@ -156,13 +156,15 @@
     const pauseBtn = root.querySelector('.nh-pause');
 
     const count = faces.length;
+    // Gdy zdjęć jest mniej niż ścian bryły, galeria powtarza się (NAUTILUS_HERO_UNIQUE = liczba różnych zdjęć)
+    const unique = Math.min(count, window.NAUTILUS_HERO_UNIQUE || count);
     const step = 360 / count;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Geometria wynika z liczby paneli w gallery-config.js.
     root.style.setProperty('--step', `${step}deg`);
     root.style.setProperty('--r-k', 0.5 / Math.tan(Math.PI / count));
-    root.querySelector('.nh-counter__all').textContent = pad(count);
+    root.querySelector('.nh-counter__all').textContent = pad(unique);
     root.classList.add('nh--ready');
     root.classList.toggle('nh--reduced', reduced);
 
@@ -176,7 +178,7 @@
     }
 
     knob.setAttribute('aria-valuemin', '1');
-    knob.setAttribute('aria-valuemax', String(count));
+    knob.setAttribute('aria-valuemax', String(unique));
 
     // Stan: jeden kąt bez ograniczeń steruje pokrętłem, galerią i światłem.
     let angle = 0;
@@ -210,10 +212,10 @@
       const { brand: b, model: m } = faces[active].dataset;
       brand.textContent = b;
       model.textContent = m;
-      counter.textContent = pad(active + 1);
-      knob.setAttribute('aria-valuenow', String(active + 1));
+      counter.textContent = pad((active % unique) + 1);
+      knob.setAttribute('aria-valuenow', String((active % unique) + 1));
       const label = `${b} ${m}`.trim();
-      knob.setAttribute('aria-valuetext', `Zdjęcie ${active + 1} z ${count}${label ? `: ${label}` : ''}`);
+      knob.setAttribute('aria-valuetext', `Zdjęcie ${(active % unique) + 1} z ${unique}${label ? `: ${label}` : ''}`);
 
       if (!first && !reduced && brand.parentElement.animate) {
         brand.parentElement.animate(
