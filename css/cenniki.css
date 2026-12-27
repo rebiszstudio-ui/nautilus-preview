@@ -1,0 +1,22 @@
+/* ==========================================================
+   PODSTRONA „CENNIKI” (cenniki.html) — kafelki marek jak na stronie głównej
+   (css/hero.css, css/brands.css, css/mobile.css), z jednym przyciskiem „Cennik”.
+   Tu tylko różnice: odstęp pod hero, okruszki i szerokość przycisku.
+   ========================================================== */
+.sh-menu__link[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--c-gold); }
+.sh-drawer__menu a[aria-current="page"] { color: #8a6c40; }
+
+.brands--cenniki { padding-top: 120px; }
+.brands--cenniki .tile__btn { width: 132px; }
+
+.ck-crumbs ol { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 56px; padding: 0; list-style: none; font-family: var(--f-head); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #a59e95; }
+.ck-crumbs li + li::before { content: "/"; margin-right: 10px; color: rgb(255 255 255 / 0.2); }
+.ck-crumbs a { color: inherit; text-decoration: none; transition: color .2s; }
+.ck-crumbs a:hover, .ck-crumbs [aria-current] { color: #fff; }
+.ck-crumbs a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .brands--cenniki { padding-top: 64px; }
+  .brands--cenniki .tile__btn { flex: 0 1 132px; width: auto; }
+  .ck-crumbs ol { margin-bottom: 32px; font-size: 11px; }
+}

@@ -213,3 +213,8 @@ html .sh.is-on-dark:not(.is-open) .sh-cta[aria-current="page"] {
   box-shadow: var(--btn-gold-shadow);
   color: var(--btn-gold-ink);
 }
+
+/* Napis na przycisku: Montserrat 500, czytelny także na złotym tle */
+html .sh-cta, html .brands__cta, html .tile__btn, html .nw-btn, html .nw-chip, html .nw-mbtn, html .pc-btn, html .cn-btn,
+html .dl-intro__btn, html .dl-chip, html .rz-btn, html .ev-btn, html .nl__btn, html .cp__btn, html .cs-btn { font-weight: 500; }
+@media (max-width: 767px) { html .nw-chip { padding: 0 4px; font-size: 12px; } }

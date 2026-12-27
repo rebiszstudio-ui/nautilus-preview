@@ -76,7 +76,7 @@ zostaw puste, Output Directory: `.` (albo puste).
 
 ## Zewnętrzne zasoby
 
-- Google Fonts: Montserrat, Inter, DM Sans 300 (DM Sans 400–500 jest w `assets/fonts`)
+- Montserrat (jedyny krój strony) jest lokalnie w `assets/fonts` — bez Google Fonts
 - Pogoda w nagłówku: Open-Meteo (bez klucza API)
 - Galeria aktualności: Three.js r128 z cdnjs.cloudflare.com (wczytywany przy przewinięciu do sekcji)
 
@@ -115,3 +115,14 @@ Wszystkie wartości w px są całkowite i parzyste (poza liniami 1 px i progami 
 - Zdjęcia są przechylone i prostują się po najechaniu; suwak z lupkami −/+ (js/coop.js,
   MIN_ZOOM / MAX_ZOOM / START) — zdjęcie startuje na 115%, zakres 100–130%; kadr jest zawsze wypełniony.
   Lupki −/+ po bokach suwaka są przyciskami: zmieniają powiększenie o 5 punktów procentowych.
+
+## Cenniki (cenniki.html) i cennik Siltech (cennik-siltech.html)
+- Droga klienta: „Cenniki” w menu lub stopce (na każdej podstronie) albo „Zobacz cennik” na stronie głównej
+  → `cenniki.html` (hero ze strony głównej + kafelki marek) → „Cennik” na kafelku Siltech → `cennik-siltech.html`.
+  Kafelki Siltech i Master Crown w sekcji marek na stronie głównej też prowadzą do cennika.
+- Nowy cennik marki: przygotuj podstronę i wpisz jej adres w polu `cennik` tej marki w `js/brands.js`.
+  Dopóki jest tam `'#'`, na `cenniki.html` przycisk pokazuje „W przygotowaniu”.
+- `cenniki.html` używa `js/brands.js` w trybie `data-mode="cenniki"` (wszystkie marki, tylko przycisk „Cennik”).
+  Różnice w wyglądzie: `css/cenniki.css`, obsługa marek bez cennika: `js/cenniki.js`.
+- `cennik-siltech.html`: style `css/cennik.css`, wyszukiwarka modeli `js/cennik.js`, pliki `assets/cennik-siltech/`.
+  Adres z `#seria` (np. `#master-crown`) przewija do tej serii. Zdjęcia kafelków serii są poglądowe.

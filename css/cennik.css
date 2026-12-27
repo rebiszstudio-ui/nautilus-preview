@@ -1,0 +1,427 @@
+/* ==========================================================
+   PODSTRONA „CENNIK SILTECH” (cennik-siltech.html) — wersja jasna
+   Delikatny katalog na kremowym tle: cienkie linie 1 px, nagłówki
+   jak na stronie głównej (Montserrat 700), małe etykiety Montserrat, złoto tylko jako akcent.
+   Kolory i przyciski z jasnych sekcji strony (Odsłuchy i pokazy, Newsletter,
+   Współpraca): krem #f4f2ef / #eceae6, linie #d9d8d5, złoto #d6b27a.
+   Układ: nagłówek → serie (kafelki) → lista cen → „Pomożemy dobrać” → stopka (ciemna, wspólna).
+   Desktop: tabele. Tablet i telefon: karty.
+   Klasy z prefiksem cl- (cennik, light); cs- dla elementów wspólnych ze skryptem.
+   ========================================================== */
+
+
+.cl {
+  --cl-bg: #f4f2ef;            /* tło strony (jak „Współpraca”) */
+  --cl-panel: #eceae6;         /* panele (jak „Odsłuchy i pokazy”) */
+  --cl-card: #f8f7f4;          /* karty */
+  --cl-img: #ebe8e3;           /* tło pod zdjęciem */
+  --cl-line: #dcd8d1;          /* linie 1 px */
+  --cl-line-soft: #e7e3dd;
+  --cl-ink: #1c1a18;
+  --cl-ink-2: #3d3935;
+  --cl-muted: #7a736b;
+  --cl-gold: #c4a26c;          /* złoto na jasnym tle */
+  --cl-gold-ink: #8a6c40;
+  --cl-x: max(var(--gutter), calc((100% - var(--content)) / 2));
+  background: var(--cl-bg);
+  color: var(--cl-ink);
+}
+
+.sh-menu__link[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--c-gold); }
+.sh-drawer__menu a[aria-current="page"] { color: #8a6c40; }
+
+.cl sup { position: relative; top: -1.2em; margin-left: .35em; font-family: var(--f-body); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--cl-muted); vertical-align: baseline; }
+
+/* ---------- Typografia wspólna ---------- */
+.cl-eyebrow { margin: 0 0 14px; font-family: var(--f-head); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--cl-muted); }
+.cl-h2 { margin: 0; font-family: var(--f-head); font-size: 42px; font-weight: 700; line-height: 48px; letter-spacing: -0.01em; color: var(--cl-ink); }
+.cl-flag { display: inline-block; font-family: var(--f-head); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cl-gold-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cl-flag--off { color: var(--cl-muted); text-decoration: none; font-weight: 500; }
+
+.cl-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--cl-line); font-size: 15px; color: var(--cl-ink); text-decoration: none; transition: color .25s ease; }
+.cl-link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.cl-link:hover { color: var(--cl-gold-ink); }
+.cl-link:hover svg { transform: translateX(4px); }
+
+/* ---------- Przyciski (system strony: złote wypełnienie / złoty obrys) ---------- */
+.cs-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--btn-h); padding: 0 24px;
+  border: 1px solid var(--btn-line-light); border-radius: var(--btn-r);
+  background: transparent; color: #332e2a;
+  font: 400 var(--btn-fs)/1 var(--f-body); text-decoration: none; cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+.cs-btn--fill, .cs-btn:hover, .cs-btn:active { border-color: var(--btn-gold-edge); background: var(--btn-gold); box-shadow: var(--btn-gold-shadow); color: var(--btn-gold-ink); }
+@media (hover: none) { .cs-btn:not(.cs-btn--fill):hover:not(:active) { border-color: var(--btn-line-light); background: transparent; box-shadow: none; color: #332e2a; } }
+.cl a:focus-visible, .cl button:focus-visible, .cl select:focus-visible, .cl input:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+/* ==========================================================
+   NAGŁÓWEK CENNIKA
+   ========================================================== */
+.cl-hero { padding: calc(var(--sh-nav) + 56px) var(--cl-x) 64px; border-bottom: 1px solid var(--cl-line); }
+.cl-crumbs ol { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 56px; padding: 0; list-style: none; font-family: var(--f-head); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--cl-muted); }
+.cl-crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--cl-line); }
+.cl-crumbs a { color: inherit; text-decoration: none; transition: color .2s; }
+.cl-crumbs a:hover, .cl-crumbs [aria-current] { color: var(--cl-ink); }
+
+.cl-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 96px; align-items: end; }
+.cl-hero__title { margin: 0; font-family: var(--f-body); font-size: 72px; font-weight: 300; line-height: 80px; letter-spacing: -0.01em; color: var(--cl-ink); }
+.cl-hero__light { color: rgb(28 26 24 / 0.5); }
+.cl-hero__title sup { top: -2.1em; font-size: 15px; }
+.cl-hero__lead { max-width: 560px; margin: 28px 0 0; font-size: 17px; line-height: 28px; color: var(--cl-ink-2); }
+
+.cl-hero__logo { display: block; width: 64px; height: auto; margin: 0 0 24px; filter: invert(1) brightness(.25); opacity: .85; }
+.cl-hero__info dl { margin: 0; }
+.cl-hero__info dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--cl-line); font-size: 14px; }
+.cl-hero__info dt { color: var(--cl-muted); }
+.cl-hero__info dd { margin: 0; color: var(--cl-ink); }
+.cl-hero__info .cl-link:last-child { border-bottom: 1px solid var(--cl-line); }
+
+/* ==========================================================
+   HERO BANER — ciemny, jak hero na stronie głównej (css/hero.css, .nh):
+   czerń #000 + ciepła szara poświata, w tle zdjęcie kabli Siltech (Classic Legend MKII).
+   ========================================================== */
+.cl-hero {
+  --cl-line: rgb(255 255 255 / 0.16);
+  --cl-ink: #fff;
+  --cl-ink-2: rgb(230 224 216 / 0.8);
+  --cl-muted: #a59e95;
+  --cl-gold-ink: var(--c-gold);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: min(720px, calc(100svh - var(--sh-top)));
+  border-bottom: 0;
+  background: #000; color: #fff;
+}
+.cl-hero::before, .cl-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* Tło: czerń po lewej płynnie przechodzi w kolory tła ze zdjęcia
+   (granat #1b427c przy lewej krawędzi, grafit #484b58 pod kablami).
+   Kable zaczynają się dopiero za kolumną tekstu i nie wchodzą pod napisy. */
+.cl-hero {
+  --ph: max(200px, min(400px, calc(100svh - var(--sh-top) - var(--sh-nav) - 260px)));   /* wysokość zdjęcia */
+  --pw: min(calc(100% - var(--cl-x) - 440px), calc(var(--ph) * 2.419));                /* szerokość zdjęcia */
+  --pt: var(--sh-nav);                                                                  /* górna krawędź */
+}
+/* Poświata: pole 1,7 raza szersze od zdjęcia, wyrównane do jego prawej krawędzi */
+.cl-hero::before {
+  inset: 0 -60px auto auto;
+  width: calc(var(--pw) * 1.7); height: calc(var(--pt) + var(--ph) * 1.5);
+  background:
+    radial-gradient(ellipse 34% 66% at 49% 24%,
+      rgb(27 66 124 / .8), rgb(27 64 118 / .6) 25%, rgb(25 54 98 / .32) 50%, rgb(22 40 70 / .1) 76%, transparent),
+    radial-gradient(ellipse 52% 58% at 78% 42%,
+      rgb(70 73 86 / .95), rgb(64 67 79 / .8) 28%, rgb(48 50 60 / .48) 54%, rgb(30 31 38 / .16) 79%, transparent);
+}
+.cl-hero::after {
+  inset: var(--pt) -60px auto auto;
+  width: var(--pw); aspect-ratio: 1200 / 496;
+  background: url("../assets/cennik-siltech/serie/classic-legend-mkii.jpg") center / cover no-repeat;
+  --mx: linear-gradient(90deg, transparent, rgb(0 0 0 / .1) 4%, rgb(0 0 0 / .4) 10%, rgb(0 0 0 / .8) 17%, #000 24%);
+  --my: linear-gradient(#000 62%, rgb(0 0 0 / .85) 74%, rgb(0 0 0 / .45) 86%, rgb(0 0 0 / .12) 95%, transparent);
+  -webkit-mask: var(--mx), var(--my); -webkit-mask-composite: source-in;
+  mask: var(--mx), var(--my); mask-composite: intersect;
+}
+/* Jak tytuły na stronie głównej: Montserrat 300 + Montserrat 700 */
+.cl-hero__light { color: inherit; }
+.cl-hero__name { font-family: var(--f-head); font-weight: 700; }
+.cl-hero__logo { filter: none; opacity: .95; }
+
+/* ==========================================================
+   SERIE — kafelki jak karty produktów: zdjęcie, cienka ramka, podpis
+   ========================================================== */
+.cl-series { padding: var(--sec-y) var(--cl-x); }
+.cl-series__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 40px; }
+
+.cl-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.cl-tile { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--cl-line); background: var(--cl-card); color: var(--cl-ink); text-decoration: none; transition: border-color .35s ease, box-shadow .35s ease; }
+.cl-tile__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cl-img); }
+.cl-tile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.cl-tile__img--empty { background: rgb(0 0 0 / 0.3); }   /* miejsce na zdjęcie: 30% czerni */
+.cl-tile__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px 16px; border-top: 1px solid var(--cl-line-soft); }
+.cl-tile__name { font-size: 16px; line-height: 22px; }
+.cl-tile:hover { border-color: var(--cl-gold); box-shadow: 0 14px 30px rgb(60 48 36 / 0.08); }
+.cl-tile:hover .cl-tile__img img { transform: scale(1.04); }
+
+
+.cl-group { display: flex; align-items: center; gap: 16px; margin: 48px 0 20px; font-family: var(--f-head); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--cl-muted); }
+.cl-group::after { content: ""; flex: 1; height: 1px; background: var(--cl-line); }
+
+/* ==========================================================
+   CENNIK: wyszukiwarka i lista
+   ========================================================== */
+.cl-prices { border-top: 1px solid var(--cl-line); }
+
+/* ==========================================================
+   UKŁAD listy
+   ========================================================== */
+.cl-layout { padding: 40px var(--cl-x) var(--sec-y); }
+
+/* ---------- Pasek nad listą ---------- */
+.cl-toolbar { display: flex; align-items: center; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--cl-line); }
+.cl-search { position: relative; flex: 0 1 560px; }
+.cl-search__ico { position: absolute; left: 18px; top: 50%; width: 18px; height: 18px; margin-top: -9px; fill: none; stroke: var(--cl-ink-2); stroke-width: 1.4; stroke-linecap: round; pointer-events: none; }
+.cl-search__input { width: 100%; height: 56px; padding: 0 60px 0 50px; border: 1px solid var(--cl-line); border-radius: 0; background: var(--cl-card); font: 400 15px var(--f-body); color: var(--cl-ink); transition: border-color .25s, background .25s; }
+.cl-search__input::placeholder { color: rgb(28 26 24 / 0.45); }
+.cl-search__input:focus { outline: none; border-color: var(--cl-gold); background: #fff; }
+.cl-search__input::-webkit-search-cancel-button { -webkit-appearance: none; width: 16px; height: 16px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237a736b' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.cl-search__chev { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 56px; height: 100%; padding: 0; border: 0; border-left: 1px solid var(--cl-line); background: none; color: var(--cl-ink); cursor: pointer; }
+.cl-search__chev svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
+.cl-search__chev:hover { color: var(--cl-gold-ink); }
+.cl-search__chev[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Rozwijana lista modeli */
+.cl-models { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); max-height: min(440px, 56svh); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--cl-line); background: #fff; box-shadow: 0 18px 40px rgb(60 48 36 / 0.16); scrollbar-width: thin; }
+.cl-models[hidden] { display: none; }
+.cl-models__g { position: sticky; top: 0; z-index: 1; padding: 10px 18px; background: var(--cl-panel); font-family: var(--f-head); font-size: 13px; font-weight: 700; line-height: 18px; color: var(--cl-ink); }
+.cl-models__g { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; cursor: pointer; }
+.cl-models__g::after { content: "cała seria"; font-family: var(--f-body); font-size: 12px; font-weight: 400; color: var(--cl-gold-ink); }
+.cl-models__g:hover::after { text-decoration: underline; text-underline-offset: 3px; }
+.cl-opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding: 10px 18px; border-top: 1px solid var(--cl-line-soft); scroll-margin-top: 38px; cursor: pointer; }
+.cl-opt__name { font-size: 15px; line-height: 21px; color: var(--cl-ink); }
+.cl-opt__price { font-size: 14px; color: var(--cl-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cl-opt__info { grid-column: 1 / -1; font-size: 12px; line-height: 18px; color: var(--cl-muted); }
+.cl-opt:hover, .cl-opt.is-active { background: #f6efe3; }
+.cl-models__none { margin: 0; padding: 18px; font-size: 14px; line-height: 21px; color: var(--cl-ink-2); }
+
+/* Model wybrany z wyszukiwarki */
+.cl .cs-row.is-found, .cl .cs-row.is-found:hover { background: #f6ead4; box-shadow: inset 3px 0 0 var(--c-gold); }
+
+.cl-count { margin: 0 0 0 auto; font-size: 14px; color: var(--cl-muted); white-space: nowrap; }
+
+/* ==========================================================
+   LISTA CEN
+   ========================================================== */
+.cl-sec { padding-top: 72px; scroll-margin-top: -72px; }
+/* Pierwszy pas styka się z linią pod wyszukiwarką */
+.cl-list > .cl-sec:first-child { padding-top: 0; scroll-margin-top: 0; }
+.cl-sec__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px) auto; gap: 40px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--cl-line); }
+.cl-sec__head--plain { grid-template-columns: minmax(0, 1fr) auto; }
+/* Pas tytułowy serii na całą szerokość: jasny szczotkowany metal
+   (assets/textures/brushed-champagne.jpg, rozjaśniony o 10%). Tekst i logo w ciemnym
+   brązie #332e2a — jak pogrubione tytuły w jasnych sekcjach strony głównej. */
+.cl-prices { overflow-x: clip; }
+.cl-sec__head {
+  --cl-ink: #332e2a;
+  --cl-ink-2: #332e2a;
+  --cl-muted: #332e2a;
+  --cl-gold-ink: #332e2a;
+  position: relative; isolation: isolate;
+  align-items: center; min-height: 172px; padding: 40px 0; border-bottom: 0;
+  background: #d2c8bb; color: #332e2a;
+}
+.cl-sec__head::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: #d2c8bb url("../assets/textures/brushed-champagne.jpg") center / max(100%, 1200px) auto;
+  pointer-events: none;
+}
+/* Logo Siltech po prawej stronie pasa serii (wersja w kolorze tekstu, #332e2a) */
+.cl-sec__head::after {
+  content: ""; align-self: center; width: 88px; aspect-ratio: 188 / 146;
+  background: url("../assets/logos/siltech-brown.png") center / contain no-repeat;
+}
+.cl-sec__title { margin: 0; font-family: var(--f-head); font-size: 42px; font-weight: 700; line-height: 48px; letter-spacing: -0.01em; color: var(--cl-ink); }
+.cl-sec__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin: 16px 0 0; font-size: 14px; color: var(--cl-muted); }
+/* Pod tytułem serii zostają tylko oznaczenia „Nowość” i „Nieprodukowane” (bez liczby kategorii i waluty) */
+.cl-sec__meta > span:not(.cl-flag), .cl-sec__meta:not(:has(.cl-flag)) { display: none; }
+.cl-sec__lead { max-width: 560px; margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--cl-ink-2); }
+
+.cl-cat { margin-top: 40px; }
+.cl-cat__title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; font-family: var(--f-head); font-size: 20px; font-weight: 700; line-height: 28px; color: var(--cl-ink); }
+.cl-cat__title span { font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--cl-muted); font-variant-numeric: tabular-nums; }
+.cl-cat__intro { max-width: 680px; margin: -4px 0 18px; font-size: 15px; line-height: 24px; color: var(--cl-ink-2); }
+
+/* ---------- Tabela: cienka siatka jak tabela porównawcza z referencji ---------- */
+.cl-tbl-wrap { border: 1px solid var(--cl-line); background: var(--cl-card); }
+.cl-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.cl-c-model { width: 23%; } .cl-c-attr { width: 25%; } .cl-c-extra { width: 19%; }
+.cl-tbl thead th { height: 44px; padding: 0 16px; border-bottom: 1px solid var(--cl-line); background: var(--cl-panel); font-family: var(--f-head); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-align: left; color: var(--cl-muted); white-space: nowrap; }
+.cl-tbl thead .cl-th-price { text-align: right; letter-spacing: .06em; }
+/* Nagłówek z długościami zostaje widoczny pod menu przy przewijaniu */
+@media (min-width: 1100px) { .cl-tbl thead th { position: sticky; top: var(--nh-offset); z-index: 2; box-shadow: inset 0 -1px 0 var(--cl-line); } }
+.cl-tbl tbody tr + tr { border-top: 1px solid var(--cl-line-soft); }
+.cl-tbl tbody tr { transition: background .25s ease; }
+.cl-tbl tbody tr:hover { background: #fff; }
+.cl-tbl tbody th, .cl-tbl tbody td { padding: 15px 16px; text-align: left; vertical-align: top; }
+.cl-td-model { font-weight: 400; }
+.cl-name { display: block; font-size: 16px; line-height: 22px; color: var(--cl-ink); }
+.cl-type { display: block; margin-top: 2px; font-size: 12px; line-height: 18px; color: var(--cl-muted); }
+.cl-attr { display: block; font-size: 13px; line-height: 20px; color: var(--cl-ink-2); }
+.cl-attr em { font-style: normal; color: var(--cl-muted); }
+.cl-td-price { font-size: 15px; line-height: 22px; text-align: right !important; white-space: nowrap; color: var(--cl-ink); }
+.cl-na { color: rgb(28 26 24 / 0.25); }
+.cl-soon { font-size: 14px; color: var(--cl-gold-ink); }
+.cl-extra { display: block; font-size: 12px; line-height: 18px; color: var(--cl-ink); }
+.cl-extra + .cl-extra { margin-top: 6px; }
+.cl-extra i { display: block; font-style: normal; color: var(--cl-muted); }
+.cl-td-extra { border-left: 1px solid var(--cl-line-soft); }
+
+/* ---------- Karty (pozycje z jedną ceną) ---------- */
+.cl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cl-card { display: flex; flex-direction: column; border: 1px solid var(--cl-line); background: var(--cl-card); transition: border-color .3s, background .3s; }
+.cl-card:hover { border-color: var(--cl-gold); background: #fff; }
+.cl-card__name { margin: 0; padding: 20px 20px 0; font-size: 18px; font-weight: 400; line-height: 24px; color: var(--cl-ink); }
+.cl-card__type { margin: 4px 0 0; padding: 0 20px; font-size: 13px; color: var(--cl-muted); }
+.cl-card__name:last-of-type, .cl-card__type { margin-bottom: 0; }
+.cl-card > .cl-card__name + .cl-card__price, .cl-card > .cl-card__type + .cl-card__price { margin-top: 20px; }
+.cl-card__specs { margin: 16px 20px 20px; }
+.cl-card__specs div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--cl-line-soft); font-size: 13px; line-height: 19px; }
+.cl-card__specs dt { color: var(--cl-muted); }
+.cl-card__specs dd { margin: 0; color: var(--cl-ink-2); }
+.cl-card__price { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: auto 0 0; padding: 16px 20px; border-top: 1px solid var(--cl-line); font-size: 20px; font-weight: 400; color: var(--cl-ink); font-variant-numeric: tabular-nums; }
+.cl-card__price > span:first-child { font-size: 13px; color: var(--cl-muted); }
+
+.cl-notes { margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 21px; color: var(--cl-muted); }
+.cl-notes li { position: relative; padding-left: 22px; }
+.cl-notes li + li { margin-top: 4px; }
+.cl-notes li::before { content: ""; position: absolute; left: 0; top: 10px; width: 12px; height: 1px; background: var(--cl-gold); }
+
+/* ---------- Wtyki ---------- */
+.cl-plugs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.cl-plug { display: flex; flex-direction: column; border: 1px solid var(--cl-line); background: var(--cl-card); transition: border-color .3s; }
+.cl-plug:hover { border-color: var(--cl-gold); }
+.cl-plug__img { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #fff; border-bottom: 1px solid var(--cl-line-soft); }
+.cl-plug__img img { max-width: 72%; max-height: 72%; object-fit: contain; mix-blend-mode: multiply; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.cl-plug:hover .cl-plug__img img { transform: scale(1.05); }
+.cl-plug__name { padding: 14px 16px 0; font-size: 15px; line-height: 21px; color: var(--cl-ink); }
+.cl-plug__desc { padding: 4px 16px 16px; font-size: 13px; line-height: 19px; color: var(--cl-muted); }
+
+/* ---------- Wyszukiwanie ---------- */
+.cs-row[hidden], .cs-cat[hidden], .cs-sec[hidden] { display: none !important; }
+
+/* ==========================================================
+   POMOC — panel jak „Podsumowanie” z referencji, w kolorach Nautilusa
+   ========================================================== */
+.cl-help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 64px; align-items: start; padding: var(--sec-y) var(--cl-x); border-top: 1px solid var(--cl-line); background: var(--cl-bg); }
+.cl-help__text { max-width: 480px; margin: 20px 0 0; font-size: 16px; line-height: 26px; color: var(--cl-ink-2); }
+/* Każde zdanie od nowego wiersza; wiersze równej długości, bez pojedynczych słów na końcu */
+.cl-help__text > span { display: block; text-wrap: balance; }
+.cl-nb { white-space: nowrap; }
+.cl-help__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.cl-help__contact { margin: 20px 0 0; font-size: 14px; color: var(--cl-muted); }
+.cl-summary { padding: 32px 32px 28px; background: var(--cl-panel); }
+.cl-summary__t { margin: 0 0 16px; font-family: var(--f-head); font-size: 20px; font-weight: 700; color: var(--cl-ink); }
+.cl-summary dl { margin: 0; }
+.cl-summary dl div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid #d6d2cb; font-size: 14px; line-height: 21px; }
+.cl-summary dt { color: var(--cl-ink); }
+.cl-summary dd { margin: 0; color: var(--cl-ink-2); }
+.cl-summary__note { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid #d6d2cb; font-size: 13px; line-height: 20px; color: var(--cl-muted); }
+
+/* ---------- Na górę ---------- */
+.cs-top { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: grid; place-items: center; width: var(--btn-icon); height: var(--btn-icon); padding: 0; border: 1px solid var(--cl-line, #dcd8d1); border-radius: 50%; background: rgb(248 247 244 / 0.92); cursor: pointer; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s, border-color .3s, background .3s; }
+.cs-top.is-on { opacity: 1; transform: none; }
+.cs-top svg { width: 18px; height: 18px; fill: none; stroke: #1c1a18; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cs-top:hover { border-color: var(--btn-gold-edge); background: var(--btn-gold); }
+
+/* ==========================================================
+   Węższy desktop
+   ========================================================== */
+@media (max-width: 1299px) {
+  .cl-hero__title { font-size: 64px; line-height: 72px; }
+  .cl-plugs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cl-c-model { width: 21%; } .cl-c-attr { width: 24%; } .cl-c-extra { width: 19%; }
+  .cl-tbl tbody th, .cl-tbl tbody td, .cl-tbl thead th { padding-left: 12px; padding-right: 12px; }
+  .cl-td-price { font-size: 14px; }
+}
+
+/* ==========================================================
+   Tablet i telefon: wiersze jako karty
+   ========================================================== */
+@media (max-width: 1099px) {
+  .cl-hero__grid { grid-template-columns: 1fr; gap: 40px; }
+  .cl-hero__info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  /* Tablet: zdjęcie nad tytułem */
+  .cl-hero { --pw: min(108%, 860px); --ph: 340px; --pt: calc(var(--sh-nav) + 84px); }
+  .cl-hero .cl-crumbs ol { margin-bottom: 384px; }
+  .cl-hero::before, .cl-hero::after { right: -4%; }
+  .cl-hero::after { --my: linear-gradient(transparent, rgb(0 0 0 / .4) 8%, #000 22%, #000 62%, rgb(0 0 0 / .45) 86%, transparent); }
+  .cl-hero__logo { display: none; }
+  .cl-hero__info dl { display: contents; }
+  .cl-series { padding-top: var(--sec-y-t); padding-bottom: var(--sec-y-t); }
+  .cl-series__head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .cl-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cl-help { grid-template-columns: 1fr; gap: 40px; padding-top: var(--sec-y-t); padding-bottom: var(--sec-y-t); }
+
+  .cl-layout { padding-top: 24px; }
+  .cl-toolbar { flex-wrap: wrap; gap: 12px; }
+  .cl-search { flex: 1 1 100%; }
+  .cl-count { flex: 1 1 100%; margin: 4px 0 0; }
+
+  .cl-sec__title { font-size: 38px; line-height: 44px; }
+
+  /* Tabela → karty z listą długości (jak podsumowanie zamówienia) */
+  .cl-tbl-wrap { border: 0; background: none; }
+  .cl-tbl, .cl-tbl tbody { display: block; }
+  .cl-tbl colgroup, .cl-tbl thead { display: none; }
+  .cl-tbl tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cl-tbl tbody tr { display: flex; flex-direction: column; border: 1px solid var(--cl-line) !important; background: var(--cl-card); }
+  .cl-tbl tbody tr:hover { background: var(--cl-card); }
+  .cl-tbl tbody th, .cl-tbl tbody td { padding: 0 16px; }
+  .cl-td-model { padding-top: 16px !important; }
+  .cl-name { font-size: 17px; }
+  .cl-td-attr { padding-top: 6px !important; padding-bottom: 12px !important; }
+  .cl-td-model + .cl-td-price { margin-top: 12px; }
+  .cl-td-price { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px !important; padding-bottom: 10px !important; border-top: 1px solid var(--cl-line-soft); }
+  .cl-td-price::before { content: attr(data-label); font-size: 13px; color: var(--cl-muted); }
+  .cl-td-price.is-empty { display: none; }
+  .cl-td-price.is-na { color: var(--cl-muted); }
+  .cl-td-extra { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; padding-top: 12px !important; padding-bottom: 14px !important; border-left: 0; border-top: 1px solid var(--cl-line); background: rgb(236 234 230 / 0.5); }
+  .cl-extra { font-size: 12px; }
+  .cl-extra + .cl-extra { margin-top: 0; }
+  .cl-extra i { display: inline; }
+  .cl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .cl-hero { padding: calc(var(--sh-nav) + 28px) 16px 40px; }
+  .cl-crumbs ol { margin-bottom: 32px; font-size: 11px; }
+  .cl-eyebrow { font-size: 11px; margin-bottom: 10px; }
+  .cl-hero { min-height: 0; }
+  .cl-hero .cl-crumbs ol { margin-bottom: 250px; }
+  .cl-hero { --pw: 100%; --ph: 210px; --pt: calc(var(--sh-nav) + 52px); }
+  .cl-hero::after {
+    right: 0; height: var(--ph); aspect-ratio: auto;
+    --my: linear-gradient(transparent, rgb(0 0 0 / .4) 8%, #000 20%, #000 66%, rgb(0 0 0 / .45) 86%, transparent);
+    -webkit-mask: var(--my); mask: var(--my);
+  }
+  .cl-hero__title { font-size: min(42px, 10.6vw); line-height: 48px; }
+  .cl-hero__title sup { top: -1.9em; font-size: 13px; }
+  .cl-hero__lead { margin-top: 18px; font-size: 15px; line-height: 24px; }
+  .cl-hero__info { grid-template-columns: 1fr; }
+  .cl-hero__info dl { display: block; }
+
+  .cl-series { padding: var(--sec-y-m) 16px; }
+  .cl-h2 { font-size: 30px; line-height: 36px; }
+  .cl-series__head { margin-bottom: 24px; }
+  .cl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cl-tile__cap { flex-direction: column; gap: 2px; padding: 10px 12px 12px; }
+  .cl-tile__name { font-size: 14px; line-height: 19px; }
+  .cl-group { margin: 32px 0 14px; font-size: 11px; }
+
+
+  .cl-layout { padding: 20px 16px var(--sec-y-m); }
+  .cl-search__input { height: 52px; font-size: 16px; }
+
+  .cl-sec { padding-top: 48px; scroll-margin-top: -48px; }
+  .cl-sec__head { grid-template-columns: minmax(0, 1fr) auto; gap: 20px; min-height: 124px; padding: 28px 0; }
+  .cl-sec__head::after { grid-column: 2; grid-row: 1; width: 60px; }
+  .cl-sec__head > :nth-child(2) { grid-column: 1 / -1; }
+  .cl-sec__title { font-size: 30px; line-height: 36px; }
+  .cl-sec__meta { font-size: 13px; }
+  .cl-cat { margin-top: 32px; }
+  .cl-cat__title { font-size: 18px; }
+  .cl-tbl tbody, .cl-cards { grid-template-columns: 1fr; gap: 10px; }
+  .cl-plugs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cl-plug__name { padding: 10px 12px 0; font-size: 14px; }
+  .cl-plug__desc { padding: 4px 12px 12px; font-size: 12px; line-height: 17px; }
+
+  .cl-help { padding: var(--sec-y-m) 16px; }
+  .cl-help .cs-btn { flex: 1 1 140px; }
+  .cl-summary { padding: 24px 20px; }
+  .cl-summary dl div { grid-template-columns: 1fr; gap: 4px; }
+  .cs-top { right: 16px; bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-tile__img img, .cl-plug__img img, .cs-top { transition: none; }
+}

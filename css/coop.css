@@ -26,7 +26,7 @@
 .cp--flip .cp__visual { order: -1; }
 
 /* Typografia jak na stronie głównej (np. „Poznaj Audia Flight”, „Realizacje”):
-   nagłówek 42/48 px, cienka linia DM Sans 300, pogrubiona Montserrat 700; tekst 16/26 px */
+   nagłówek 42/48 px, cienka linia Montserrat 300, pogrubiona Montserrat 700; tekst 16/26 px */
 .cp__title {
   margin: 0;
   font-size: 42px;

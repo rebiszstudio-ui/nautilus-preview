@@ -104,7 +104,7 @@
   var THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var C = {
     bg: '#0f0e0d', gold: '#d6b27a', goldDeep: '#a98654', cream: '#ece6de', muted: '#9a9188',
-    head: 'Montserrat, sans-serif', body: '"DM Sans", ui-sans-serif, system-ui, sans-serif'
+    head: 'Montserrat, sans-serif', body: 'Montserrat, sans-serif'
   };
   var R_OUT = 30, R_IN = 13, WALL_H = 10, EYE = 3.4, CAM_R = 21.5, LOOK_AHEAD = 0.34, FOCUS_D = 0.36;
 
@@ -276,7 +276,8 @@
   var mCount = el('span', 'nw-m__count nw-mono');
   mCount.setAttribute('aria-hidden', 'true');
   mCount.appendChild(mNow); mCount.appendChild(document.createTextNode(' / ')); mCount.appendChild(mAll);
-  var mPrev = el('button', 'nw-m__arrow', '←'), mNext = el('button', 'nw-m__arrow', '→');
+  var mPrev = el('button', 'nw-m__arrow'), mNext = el('button', 'nw-m__arrow');
+  mPrev.innerHTML = '<svg class="i-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>'; mNext.innerHTML = '<svg class="i-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
   mPrev.type = mNext.type = 'button';
   mPrev.setAttribute('aria-label', 'Poprzedni wpis');
   mNext.setAttribute('aria-label', 'Następny wpis');
@@ -466,8 +467,14 @@
     ctx.fillStyle = ink; ctx.font = '700 ' + (W * 0.12) + 'px ' + C.head;
     wrapLines(ctx, more ? 'Zobacz wszystkie' : s.col.name, W * 0.76, 3).forEach(function (l, k) { ctx.fillText(l, W * 0.12, H * 0.38 + k * W * 0.14); });
     ctx.fillStyle = more ? '#3a2f22' : C.muted; ctx.font = '500 ' + (W * 0.04) + 'px ' + C.body;
-    var bottom = more ? s.col.name + ' →' : s.count + ' ' + (s.count === 1 ? 'najnowszy' : 'najnowsze') + ' ' + plural(s.count) + ' →';
-    ctx.fillText(bottom.toUpperCase(), W * 0.12, H * 0.86);
+    var bottom = more ? s.col.name : s.count + ' ' + (s.count === 1 ? 'najnowszy' : 'najnowsze') + ' ' + plural(s.count);
+    bottom = bottom.toUpperCase();
+    ctx.fillText(bottom, W * 0.12, H * 0.86);
+    /* strzałka rysowana linią, bo Montserrat nie ma znaku → */
+    var ax = W * 0.14 + ctx.measureText(bottom).width, ay = H * 0.86 - W * 0.014, al = W * 0.042, ah = W * 0.014;
+    ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = Math.max(1.5, W * 0.004);
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + al, ay);
+    ctx.moveTo(ax + al - ah, ay - ah); ctx.lineTo(ax + al, ay); ctx.lineTo(ax + al - ah, ay + ah); ctx.stroke();
   }
 
   function drawCaption(ctx, W, H, it, no) {
@@ -774,7 +781,7 @@
     resize();
     Promise.all([
       document.fonts.load('700 20px Montserrat'),
-      document.fonts.load('500 20px "DM Sans"')
+      document.fonts.load('500 20px Montserrat')
     ]).catch(function () {}).then(function () {
       redrawText();
       resize();

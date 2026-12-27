@@ -41,7 +41,7 @@
     { name: 'Kondo',                     src: 'assets/logos/kondo.png',                  w:  90, h: 129, cennik: '#', www: '#' },
     { name: 'Leben',                     src: 'assets/logos/leben.png',                  w: 160, h:  55, cennik: '#', www: '#' },
     { name: 'Lumen White',               src: 'assets/logos/lumen-white.png',            w: 169, h:  32, cennik: '#', www: '#' },
-    { name: 'Master Crown',              src: 'assets/logos/master-crown.svg',           w: 196, h:  63, cennik: '#', www: '#' },
+    { name: 'Master Crown',              src: 'assets/logos/master-crown.svg',           w: 196, h:  63, cennik: 'cennik-siltech.html#master-crown', www: '#' },
     { name: 'Music Hall',                src: 'assets/logos/music-hall.png',             w: 179, h:  35, cennik: '#', www: '#' },
     { name: 'My Sonic Lab',              src: 'assets/logos/my-sonic-lab.png',           w: 179, h:  48, cennik: '#', www: '#' },
     { name: 'No Vibration',              src: 'assets/logos/no-vibration.png',           w: 176, h:  48, cennik: '#', www: '#' },
@@ -56,7 +56,7 @@
     { name: 'Shelter',                   src: 'assets/logos/shelter.png',                w: 181, h:  84, cennik: '#', www: '#' },
     { name: 'Sikora',                    src: 'assets/logos/sikora.png',                 w: 190, h:  88, cennik: '#', www: '#' },
     { name: 'Silent Angel',              src: 'assets/logos/silent-angel.png',           w: 116, h:  99, cennik: '#', www: '#' },
-    { name: 'Siltech',                   src: 'assets/logos/siltech.png',                w: 132, h: 102, cennik: '#', www: '#' },
+    { name: 'Siltech',                   src: 'assets/logos/siltech.png',                w: 132, h: 102, cennik: 'cennik-siltech.html', www: '#' },
     { name: 'Stockfisch',                src: 'assets/logos/stockfisch.png',             w: 176, h:  45, cennik: '#', www: '#' },
     { name: 'Transrotor',                src: 'assets/logos/transrotor.svg',             w: 150, h:  85, cennik: '#', www: '#' },
     { name: 'Vinnie Rossi',              src: 'assets/logos/vinnie-rossi.svg',           w: 150, h:  58, cennik: '#', www: '#' },
@@ -67,6 +67,8 @@
   BRANDS.sort(function (x, y) { return x.name.localeCompare(y.name, 'pl'); });
 
   var section = document.getElementById('brands');
+  // Podstrona cenniki.html: <section id="brands" data-mode="cenniki"> — wszystkie marki od razu, tylko przycisk „Cennik”
+  var priceMode = section.dataset.mode === 'cenniki';
   var grid    = document.getElementById('brands-grid');
   var empty   = document.getElementById('brands-empty');
   var finder  = document.getElementById('finder');
@@ -81,7 +83,7 @@
 
   var query = '';
   var isOpen = false;
-  var expanded = false;          // czy widać wszystkie marki (na starcie 3 rzędy)
+  var expanded = priceMode;          // czy widać wszystkie marki (na starcie 3 rzędy)
   var ROWS = 3, ROWS_MOBILE = 5; // ile rzędów widać przed rozwinięciem
 
   function el(tag, cls, text) {
@@ -98,7 +100,7 @@
     var shown = BRANDS.filter(matches);
     // Bez wyszukiwania i przed rozwinięciem: tylko pierwsze rzędy
     var limit = (!query.trim() && !expanded) ? collapsedCount() : Infinity;
-    more.hidden = query.trim() !== '' || BRANDS.length <= collapsedCount();
+    more.hidden = priceMode || query.trim() !== '' || BRANDS.length <= collapsedCount();
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.textContent = expanded ? 'Zwiń listę marek' : 'Pokaż wszystkie marki (' + BRANDS.length + ')';
     shown.slice(0, limit).forEach(function (b) {
@@ -114,7 +116,7 @@
         logo.appendChild(el('span', 'tile__name', b.name));
       }
       var actions = el('div', 'tile__actions');
-      [['Cennik', b.cennik], ['WWW', b.www]].forEach(function (a) {
+      (priceMode ? [['Cennik', b.cennik]] : [['Cennik', b.cennik], ['WWW', b.www]]).forEach(function (a) {
         var link = el('a', 'tile__btn');
         link.href = a[1] || '#';
         link.setAttribute('aria-label', a[0] + ' – ' + b.name);
@@ -150,7 +152,7 @@
     window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'smooth' });
   }
   toggle.addEventListener('click', function () { setExpanded(!expanded); });
-  allCta.addEventListener('click', function (e) {
+  if (allCta) allCta.addEventListener('click', function (e) {
     e.preventDefault();
     if (query) setQuery('');
     setExpanded(true, true);
