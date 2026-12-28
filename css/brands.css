@@ -182,6 +182,21 @@
   100% { transform: scaleY(1.06); }
 }
 
+/* ---------- 768–1199 px: 4 węższe kafelki w wierszu ----------
+   Logo i przyciski mają stały margines od ramki kafelka. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .tile__logo { padding: 0 24px; }
+  .tile__logo img { width: auto; height: auto; max-width: 100%; max-height: 92px; object-fit: contain; }
+  .tile__name { font-size: 20px; text-align: center; }
+  .tile__actions { padding: 0 16px; }
+  .tile__btn { flex: 0 1 128px; min-width: 0; }
+}
+/* Poniżej 1000 px dwa przyciski obok siebie byłyby za ciasne: jeden pod drugim */
+@media (min-width: 768px) and (max-width: 999px) {
+  .tile__actions { top: 190px; flex-direction: column; align-items: center; }
+  .tile__btn { flex: none; width: 100%; max-width: min(100%, 160px); }
+}
+
 /* ---------- Desktop ≥ 1200 px: 6 mniejszych kafelków w wierszu ----------
    Poniżej 1200 px zostają 4 kolumny. Sekcja i fala dopasowują się do liczby rzędów. */
 @media (min-width: 1200px) {
@@ -190,8 +205,8 @@
   .tile__logo { height: 160px; padding: 0 16px; }
   .tile__logo img { width: auto; height: auto; max-width: 76%; max-height: 74px; object-fit: contain; }
   .tile__name { font-size: 18px; text-align: center; }
-  .tile__actions { top: 150px; gap: 8px; }
-  .tile__btn { width: 72px; height: 34px; font-size: 12px; }
+  .tile__actions { top: 150px; gap: 8px; padding: 0 12px; }
+  .tile__btn { flex: 0 1 72px; min-width: 0; height: 34px; font-size: 12px; }
   .tile:hover .tile__logo, .tile:focus-within .tile__logo { transform: translateY(-18px); }
 }
 

@@ -7,7 +7,11 @@
 .sh-drawer__menu a[aria-current="page"] { color: #8a6c40; }
 
 .brands--cenniki { padding-top: 120px; }
-.brands--cenniki .tile__btn { width: 132px; }
+.brands--cenniki .tile__btn { flex: 0 1 132px; }
+@media (min-width: 768px) and (max-width: 999px) {
+  .brands--cenniki .tile__actions { top: 214px; }   /* jeden przycisk: na tej samej wysokości co w szerszych kafelkach */
+  .brands--cenniki .tile__btn { flex: none; max-width: min(100%, 132px); }
+}
 
 .ck-crumbs ol { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 56px; padding: 0; list-style: none; font-family: var(--f-head); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #a59e95; }
 .ck-crumbs li + li::before { content: "/"; margin-right: 10px; color: rgb(255 255 255 / 0.2); }
