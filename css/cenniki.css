@@ -16,7 +16,7 @@
 .ck-crumbs a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
 
 @media (max-width: 767px) {
-  .brands--cenniki { padding-top: 64px; }
+  .brands--cenniki { padding-top: var(--sec-y-m); }
   .brands--cenniki .tile__btn { flex: 0 1 132px; width: auto; }
   .ck-crumbs ol { margin-bottom: 32px; font-size: 11px; }
 }

@@ -1,0 +1,37 @@
+/* ==========================================================
+   SKALA TEKSTU NA TELEFONIE (do 767 px) — jedno źródło prawdy
+   Wczytywana jako ostatnia na każdej podstronie.
+
+   H1  32/38  tytuł podstrony
+   H2  24/30  tytuł sekcji, nazwa serii
+   H3  18/24  kategoria, tytuł karty, wpisu i wydarzenia
+   Tekst 14/22  każdy akapit i lista
+   Drobny 12–13 px, etykiety 11 px
+   ========================================================== */
+@media (max-width: 767px) {
+  :root {
+    --m-h1: 32px; --m-h1-lh: 38px;
+    --m-h2: 24px; --m-h2-lh: 30px;
+    --m-h3: 18px; --m-h3-lh: 24px;
+    --m-txt: 14px; --m-txt-lh: 22px;
+  }
+
+  /* H1 */
+  html .cl-hero__title { font-size: var(--m-h1); line-height: var(--m-h1-lh); }
+
+  /* H2 */
+  html .cl-h2, html .cl-sec__title { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+
+  /* H3 */
+  html .cl-cat__title, html .cl-summary__t { font-size: var(--m-h3); line-height: var(--m-h3-lh); }
+  html .cl-card__price { font-size: var(--m-h3); }
+  html .cl-name { font-size: 16px; line-height: 22px; }
+
+  /* Tekst */
+  html .pc__text, html .rz__lead, html .cn__text, html .nl__lead,
+  html .cp__text p, html .cp__list li, html .cp__label,
+  html .cl-hero__lead, html .cl-sec__lead, html .cl-cat__intro, html .cl-help__text {
+    font-size: var(--m-txt); line-height: var(--m-txt-lh);
+  }
+  html .cl-link { font-size: var(--m-txt); }
+}

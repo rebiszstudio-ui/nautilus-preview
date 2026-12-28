@@ -71,7 +71,7 @@
     min-height: 0;
     padding: calc(20px + var(--sh-nav, 64px)) 0 34px;   /* pod przezroczystym nagłówkiem */
   }
-  .nh-spots, .nh-stage, .nh-control { display: none !important; }
+  .nh-spots, .nh-stage, .nh-control, .nh-caption { display: none !important; }   /* podpis zdjęcia pokazuje .nhm */
 
   .nhm { display: block; position: relative; z-index: 1; }   /* nad warstwą światła .nh-ambient */
 
@@ -133,7 +133,7 @@
   .nhm__count {
     color: rgb(255 255 255 / 0.55);
     font-size: 12px;
-    letter-spacing: .08em;
+    letter-spacing: .02em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -182,7 +182,7 @@
     font-family: var(--f-body);
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: .12em;
+    letter-spacing: .04em;
     text-transform: uppercase;
     cursor: pointer;
     transition: background .3s ease, border-color .3s ease, color .3s ease;
@@ -202,7 +202,8 @@
   /* ==========================================================
      MARKI — 2 kolumny, stuknięcie odsłania Cennik / WWW
      ========================================================== */
-  .brands { height: auto; padding: 152px 16px var(--sec-y-m); }
+  .brands { height: auto; padding: var(--sec-y-m) 16px; }
+  .brands:not(.brands--cenniki) { padding-bottom: 0; }   /* dalej są Aktualności na tym samym tle: jeden odstęp 56 px, nie dwa */
   .brands__head { flex-direction: column; align-items: flex-start; gap: 18px; }
   .brands__cta { margin-bottom: 0; }
   .finder { width: 100%; margin-top: 22px; }
