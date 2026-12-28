@@ -230,7 +230,7 @@
   .finder__list { background: #1d1b19; }
   .finder__item { min-height: 44px; font-family: Montserrat, sans-serif; font-size: 12px; }
   .finder__item--all { font-size: 12px; color: rgb(143 137 129 / 0.8); }
-  .bw, .spot { display: none; }
+  .bw { display: none; }
 
   .brands__grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
   .tile { height: 128px; cursor: pointer; }

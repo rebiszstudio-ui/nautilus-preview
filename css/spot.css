@@ -1,0 +1,50 @@
+/* ==========================================================
+   ŚWIATŁO SPOTOWE ZA KURSOREM
+   Jedno światło dla całej strony, widoczne tylko na ciemnym tle.
+   Lista ciemnych sekcji: js/spot.js. Na telefonie i ekranach dotykowych wyłączone.
+   ========================================================== */
+.spot { display: none; }
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .spot {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .8s ease;
+    mix-blend-mode: screen;
+  }
+  .spot.is-on { opacity: 1; }
+  .spot i {
+    position: absolute;
+    left: -620px;
+    top: -620px;
+    width: 1240px;
+    height: 1240px;
+    background:
+      radial-gradient(260px circle at 50% 50%, rgb(255 232 196 / .085), rgb(255 232 196 / 0) 70%),
+      radial-gradient(620px circle at 50% 50%, rgb(214 178 122 / .06), rgb(214 178 122 / 0) 72%);
+    will-change: transform;
+  }
+
+  /* Hero: mocniejsze światło na tle, za panelem ze zdjęciem i pokrętłami */
+  .spot--hero { z-index: 0; mix-blend-mode: normal; }
+  .spot--hero i {
+    background:
+      radial-gradient(300px circle at 50% 50%, rgb(255 226 184 / .13), rgb(255 226 184 / 0) 72%),
+      radial-gradient(620px circle at 50% 50%, rgb(214 178 122 / .10), rgb(214 178 122 / 0) 72%);
+  }
+
+  /* Sekcje, które nie miały własnego układu odniesienia */
+  .nl, .cp--dark, .dl .dl-intro__card { position: relative; }
+
+  /* Newsletter: światło pada na ciemne tło, jasna karta zostaje bez zmian */
+  .nl > .spot { z-index: 0; }
+  .nl > .nl__card { position: relative; z-index: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) { .spot { transition: none; } }

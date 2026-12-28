@@ -75,7 +75,6 @@
   var input   = document.getElementById('brand-search');
   var chev    = document.getElementById('finder-chev');
   var list    = document.getElementById('brand-list');
-  var spot    = document.getElementById('spot');
 
   var more    = document.getElementById('brands-more');
   var toggle  = document.getElementById('brands-toggle');
@@ -219,30 +218,6 @@
       if (i > 0) items[i - 1].focus(); else input.focus();
     }
   });
-
-  /* ---------- Światło spotowe za kursorem ---------- */
-  var cur = { x: 50, y: 40 }, tgt = { x: 50, y: 40 }, raf = 0;
-  function tick() {
-    cur.x += (tgt.x - cur.x) * 0.12;
-    cur.y += (tgt.y - cur.y) * 0.12;
-    spot.style.setProperty('--sx', cur.x.toFixed(2) + '%');
-    spot.style.setProperty('--sy', cur.y.toFixed(2) + '%');
-    raf = (Math.abs(tgt.x - cur.x) > 0.05 || Math.abs(tgt.y - cur.y) > 0.05) ? requestAnimationFrame(tick) : 0;
-  }
-  function pos(e) {
-    var r = section.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100 };
-  }
-  section.addEventListener('mouseenter', function (e) {
-    var p = pos(e); cur.x = tgt.x = p.x; cur.y = tgt.y = p.y;
-    if (!raf) raf = requestAnimationFrame(tick);
-    spot.classList.add('is-on');
-  });
-  section.addEventListener('mousemove', function (e) {
-    var p = pos(e); tgt.x = p.x; tgt.y = p.y;
-    if (!raf) raf = requestAnimationFrame(tick);
-  });
-  section.addEventListener('mouseleave', function () { spot.classList.remove('is-on'); });
 
   renderTiles();
   renderList();
