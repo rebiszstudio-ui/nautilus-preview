@@ -20,7 +20,7 @@
 
 /* ---------- Nagłówek ---------- */
 .brands__head { display: flex; justify-content: space-between; align-items: flex-end; }
-.brands__title { margin: 0; font-size: 42px; line-height: 48px; letter-spacing: -0.01em; color: #e6e0d8; }
+.brands__title { margin: 0; font-size: 42px; line-height: 48px; color: #e6e0d8; }
 .brands__title span { display: block; }
 .brands__title-light { font-weight: 300; }
 .brands__title-bold { font-weight: 700; }
@@ -94,6 +94,7 @@
 /* ---------- Siatka kafelków ---------- */
 .brands__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .brands__more { display: flex; justify-content: center; margin-top: 28px; position: relative; z-index: 6; }
+.brands__toggle { min-width: var(--btn-w); }
 .brands__more[hidden] { display: none; }
 .brands__toggle { margin-bottom: 0; cursor: pointer; }
 .brands__empty { margin: 40px 0 0; font-size: 16px; color: #9a938a; }
@@ -123,7 +124,7 @@
   transition: transform .6s cubic-bezier(.2,.7,.2,1);
 }
 .tile__logo img { display: block; }
-.tile__name { font-weight: 700; font-style: italic; font-size: 26px; letter-spacing: .02em; text-transform: uppercase; color: #e4dcd0; }
+.tile__name { font-weight: 700; font-style: italic; font-size: 26px; text-transform: uppercase; color: #e4dcd0; }
 
 .tile__actions { position: absolute; top: 214px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
 .tile__btn {

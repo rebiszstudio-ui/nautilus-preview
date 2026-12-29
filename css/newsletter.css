@@ -28,7 +28,6 @@
   margin: 0;
   font-size: 32px;
   line-height: 40px;
-  letter-spacing: -0.01em;
   color: #111;
 }
 .nl__title span { display: block; }
@@ -128,7 +127,7 @@
 }
 @media (max-width: 767px) {
   .nl { padding: var(--sec-y-m) 16px; }
-  .nl__card { padding: 32px 20px; }
+  .nl__card { padding: 32px 18px; }
   .nl__title { font-size: 26px; line-height: 32px; }
 }
 

@@ -47,6 +47,7 @@
 
   /* System przycisków: jedna wysokość, zaokrąglenie i wielkość tekstu */
   --btn-h: 48px;             /* przyciski tekstowe, pola formularzy */
+  --btn-w: 241px;           /* „Pokaż wszystkie marki” i „Zobacz cennik”: ta sama szerokość */
   --btn-h-sm: 36px;          /* małe przyciski w kafelkach marek */
   --btn-icon: 44px;          /* okrągłe strzałki */
   --btn-icon-sm: 40px;       /* zamknij / strzałki w oknie wpisu */

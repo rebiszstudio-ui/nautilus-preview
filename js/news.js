@@ -51,7 +51,7 @@
       img: 'assets/hero/optimized/hero-01.webp', ratio: 1.6, href: '#',
       lead: 'Wzmacniacz z charakterystycznym wskaźnikiem wychyłowym dołącza do naszej oferty.',
       text: 'Brama łączy klasyczną formę z nowoczesnym zasilaniem. Pierwsze egzemplarze są już dostępne u autoryzowanych dealerów.' },
-    { c: 'nowosci', title: 'Silent Angel H1 — nowe źródło sieciowe', brand: 'Silent Angel', date: '2026-06-15',
+    { c: 'nowosci', title: 'Silent Angel H1, nowe źródło sieciowe', brand: 'Silent Angel', date: '2026-06-15',
       img: 'assets/hero/optimized/hero-05.webp', ratio: 1.6, href: '#',
       lead: 'Kompaktowe źródło strumieniowe z dużym pokrętłem głośności, zaprojektowane do systemów stereo.',
       text: 'H1 obsługuje popularne serwisy strumieniowe i biblioteki sieciowe. Szczegóły konfiguracji podpowie Ci najbliższy dealer.' },
@@ -67,7 +67,7 @@
     { c: 'testy', title: 'Kolumny tubowe Avantgarde w odsłuchu redakcyjnym', brand: 'Avantgarde Acoustic', date: '2026-06-02',
       img: 'assets/polecamy/kolumny-tubowe.jpg', ratio: 1.1, href: '#',
       lead: 'Tubowe kolumny Avantgarde Acoustic odwiedziły pokój odsłuchowy redakcji.',
-      text: 'Wysoka skuteczność i charakterystyczna forma — o wrażeniach z odsłuchu przeczytasz w pełnym wpisie.' },
+      text: 'Wysoka skuteczność i charakterystyczna forma. O wrażeniach z odsłuchu przeczytasz w pełnym wpisie.' },
 
     { c: 'nagrody', title: 'Gramofon Transrotor z nagrodą', brand: 'Transrotor', date: '2026-07-29',
       img: 'assets/hero/optimized/hero-02.webp', ratio: 1.6, href: '#',
@@ -76,7 +76,7 @@
     { c: 'nagrody', title: 'Wyróżnienie dla kabli Master Crown', brand: 'Master Crown', date: '2026-05-18',
       img: 'assets/hero/optimized/hero-04.webp', ratio: 1.6, href: '#',
       lead: 'Kable Master Crown docenione za jakość wykonania i neutralność brzmienia.',
-      text: 'Okablowanie dostępne jest w kilku długościach i zakończeniach — dobór pomoże Ci dealer.' },
+      text: 'Okablowanie dostępne jest w kilku długościach i zakończeniach. W doborze pomoże Ci dealer.' },
     { c: 'nagrody', title: 'Ayon Audio wśród wyróżnionych marek roku', brand: 'Ayon Audio', date: '2026-04-20',
       img: 'assets/realizacje/wzmacniacz.jpg', ratio: 1.6, href: '#',
       lead: 'Lampowe konstrukcje Ayon Audio znalazły się w gronie wyróżnionych marek.',
@@ -750,7 +750,7 @@
   }
   function resize() {
     if (!gl) return;
-    var r = stage.getBoundingClientRect();
+    var r = canvas.getBoundingClientRect();   // scena bez paska z nawigacją
     if (!r.width || !r.height) return;
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height;

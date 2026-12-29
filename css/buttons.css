@@ -185,7 +185,9 @@ html .tile__btn { height: var(--btn-h-sm); border-radius: var(--btn-r); font-siz
 html .nw-nav button,
 html .nw-m__arrow { width: var(--btn-icon); height: var(--btn-icon); }
 html .nw-modal__close,
-html .nw-modal__foot button { width: var(--btn-icon-sm); height: var(--btn-icon-sm); }
+/* W karcie wpisu sama strzałka; napis „Poprzedni / Następny” zostaje dla czytników ekranu */
+html .nw-modal__foot button { display: flex; align-items: center; justify-content: center; width: var(--btn-icon-sm); height: var(--btn-icon-sm); padding: 0; font-size: 0; }
+html .nw-modal__foot button .i-arr { width: 18px; height: 18px; margin: 0; }
 
 /* Telefon: większy tekst w przyciskach (wygodniejszy dotyk, ta sama wysokość) */
 @media (max-width: 767px) {

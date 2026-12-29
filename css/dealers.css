@@ -31,7 +31,6 @@
   margin: 0;
   font-size: 42px;
   line-height: 50px;
-  letter-spacing: -0.01em;
   color: #111;
 }
 .dl__title span { display: block; }
@@ -120,7 +119,6 @@
 .dl-search__group {
   padding: 8px 14px 4px;
   font-size: 11px;
-  letter-spacing: .12em;
   text-transform: uppercase;
   color: #a39d96;
 }
@@ -219,7 +217,6 @@
   font-family: var(--f-head);
   font-size: 26px;
   font-weight: 700;
-  letter-spacing: .12em;
   text-transform: uppercase;
   line-height: 1;
   color: #111;

@@ -70,7 +70,6 @@
   background: linear-gradient(180deg, #24211f 0%, #151312 100%);
   color: #6f6861;
   font-size: 12px;
-  letter-spacing: .06em;
 }
 
 /* ---------- Treść ---------- */
@@ -89,14 +88,12 @@
   color: #ece6de;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: .01em;
 }
 
 .pc__title {
   margin: 12px 0 0;
   font-size: 42px;           /* rozmiary fontów odczytane z PDF */
   line-height: 48px;
-  letter-spacing: -0.01em;
   color: #e3dbd1;
 }
 .pc__title span { display: block; }

@@ -34,7 +34,7 @@
     if (!RE.test(email)) {
       form.classList.add('is-invalid');
       input.setAttribute('aria-invalid', 'true');
-      say(email ? 'Sprawdź adres e-mail — wygląda na niepełny.' : 'Wpisz adres e-mail.', 'error');
+      say(email ? 'Sprawdź adres e-mail, wygląda na niepełny.' : 'Wpisz adres e-mail.', 'error');
       input.focus();
       return;
     }
@@ -43,7 +43,7 @@
 
     if (!endpoint) {
       say('Zapisy do newslettera ruszą wkrótce.', 'ok');
-      if (window.console) console.info('Newsletter: brak adresu wysyłki (data-endpoint) — dane nie zostały wysłane.');
+      if (window.console) console.info('Newsletter: brak adresu wysyłki (data-endpoint), dane nie zostały wysłane.');
       return;
     }
 

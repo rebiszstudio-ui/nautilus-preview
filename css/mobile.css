@@ -133,7 +133,6 @@
   .nhm__count {
     color: rgb(255 255 255 / 0.55);
     font-size: 12px;
-    letter-spacing: .02em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -182,7 +181,6 @@
     font-family: var(--f-body);
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: .04em;
     text-transform: uppercase;
     cursor: pointer;
     transition: background .3s ease, border-color .3s ease, color .3s ease;

@@ -34,4 +34,5 @@
     font-size: var(--m-txt); line-height: var(--m-txt-lh);
   }
   html .cl-link { font-size: var(--m-txt); }
+  html .cp__list li::before { top: 9px; }
 }

@@ -273,7 +273,6 @@
   margin-top: clamp(48px, 9svh, 104px);      /* pasek niżej, pod podpisem */
   color: rgb(255 255 255 / 0.72);
   font-size: 14px;
-  letter-spacing: 0.02em;
 }
 
 /* ── Podpis pod panelem: marka (pogrubiona) i model ──

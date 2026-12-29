@@ -118,7 +118,7 @@
       (priceMode ? [['Cennik', b.cennik]] : [['Cennik', b.cennik], ['WWW', b.www]]).forEach(function (a) {
         var link = el('a', 'tile__btn');
         link.href = a[1] || '#';
-        link.setAttribute('aria-label', a[0] + ' – ' + b.name);
+        link.setAttribute('aria-label', a[0] + ' ' + b.name);
         link.appendChild(el('span', null, a[0]));
         actions.appendChild(link);
       });
